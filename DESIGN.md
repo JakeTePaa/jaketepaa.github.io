@@ -1,55 +1,53 @@
 ---
-name: Jakes Space, marketing agency
-description: Dark, sharp agency look built from the Jakes Space brand sheet. Obsidian base, Electric Indigo accent, the JS mark as the hero.
+name: Jake's Space & Co.
+description: Premium, minimalist, Swiss-influenced marketing agency site. Matte black and warm ivory, Helvetica Neue, thin lines, square corners.
 colors:
-  obsidian-black: "#0B0D12"
-  off-white: "#F5F5F0"
-  electric-indigo: "#5046E5"
-  titanium-grey: "#A0A4B0"
-  panel: "#12151C"
+  matte-black: "#0B0B0B"
+  warm-ivory: "#F5F1E6"
+  charcoal: "#2E2E2E"
+  soft-stone: "#D6D0C5"
+  muted-grey: "#8C8C8C"
+  pure-white: "#FFFFFF"
+  border-dark: "#292929"
+  border-light: "#DAD6CE"
+  success: "#2F6B4F"
+  warning: "#9A6A12"
+  error: "#A33A2B"
 typography:
-  family: "Plus Jakarta Sans, system-ui, sans-serif"
-  display: "700, clamp(2.7rem, 5.4vw, 5rem), line-height 1.02, letter-spacing -0.045em"
-  headline: "700, clamp(2.1rem, 4.4vw, 3.6rem), line-height 1.04, letter-spacing -0.035em"
-  eyebrow: "600, 0.8rem, uppercase, letter-spacing 0.32em, Titanium Grey"
+  family: '"Helvetica Neue", "Neue Haas Grotesk Text", "Helvetica Now Text", Helvetica, Inter, Arial, sans-serif'
+  display: "500, clamp(2.6rem, 5.2vw, 4.8rem), line-height 1.03, letter-spacing -0.03em"
+  headline: "500, clamp(2rem, 4.2vw, 3.4rem), line-height 1.04, letter-spacing -0.022em"
+  label: "500, 0.72rem, uppercase, letter-spacing 0.24em"
+  body: "400, 1.0625rem, line-height 1.6"
+shape:
+  radius: "2px (cards, buttons, chips); 4px (tiles, panels)"
+  borders: "1px, #292929 on dark, #DAD6CE on light"
+  shadows: "none"
+motion:
+  duration: "200ms"
+  easing: "cubic-bezier(.2, 0, 0, 1)"
 ---
 
-# Design System: Jakes Space
+# Design System: Jake's Space & Co.
 
-## Overview
-The site follows the Jakes Space brand sheet: an Obsidian Black page, Off White type,
-Electric Indigo for the one thing that matters in each view, and Titanium Grey for
-supporting text. The wide-tracked uppercase labels echo "MARKETING AGENCY" under the logo.
+## Brand
+- **Name:** Jake's Space & Co. (always with the apostrophe; in HTML write `Jake&#8217;s`).
+- **Secondary wordmark:** JS&Co.
+- **Monogram:** JS (`images/logo-mark.png`, always shown flat: white on dark with `filter: brightness(0) invert(1)`, black on light with `filter: brightness(0)`).
+- **Tagline:** Creating Space for Growth.
 
 ## Colours
-- **Obsidian Black `#0B0D12`**: page background.
-- **Off White `#F5F5F0`**: body text on dark; background of the Work section (the light logo panel).
-- **Electric Indigo `#5046E5`**: buttons, the featured service card, highlighted words, the contact panel.
-- **Titanium Grey `#A0A4B0`**: secondary text, eyebrows, hairlines (at 18% opacity).
-- **Panel `#12151C`**: cards one step above the background.
+Matte black and warm ivory carry the page. Dark sections use ivory text and muted grey for supporting text; the Work section and the contact panel flip to ivory with black text and charcoal for supporting text. Soft stone is a quiet light accent (a project window, active button state). Status colours are for states only, never decoration. No gradients, no glow, no neon.
 
-Rule: one indigo moment per screen. Never put indigo text on indigo.
+## Typography
+Helvetica Neue (Neue Haas Grotesk / Helvetica Now where licensed), falling back to Inter, then Arial. Headings at weight 500 with slightly tightened tracking. Supporting labels in small widely spaced capitals, each led by a short hairline. Body text plain and readable.
 
-## Logo files (`images/`)
-Cut from the brand sheet with the dark background removed (transparent PNGs).
-- `logo-mark.png`: the JS mark (white J, indigo S). Use on dark or indigo; on indigo, invert to white with `filter: brightness(0) invert(1)`.
-- `logo-lockup.png`: mark + "Jakes Space / Marketing Agency". Dark backgrounds only.
-- `icon.png`: the rounded app-icon tile. Favicon, Apple touch icon, social image.
+## Components
+- **Buttons:** flat, 2px corners. Ivory on dark, black on light. Hover lightens or darkens one step; no lift, no shadow.
+- **Cards and plates:** flat surfaces, 1px borders, 2px corners. Service cards share one ruled grid; the featured card is ivory.
+- **Chips and tags:** outlined, 2px corners; the "Coming soon" status tag is solid black with spaced capitals.
+- **Lines and curves:** thin 1px rules and the occasional restrained arc (hero tile, portrait arch, contact panel) for an architectural feel.
+- **Focus:** 2px solid outline, ivory on dark and black on light, offset 4px.
 
-For crisper logos at large sizes, swap these for the original high-res or SVG logo files using the same names.
-
-## Layout
-- Header: mark, a thin rule, then "Jakes Space" with "Marketing agency" in tracked caps.
-- Hero: headline left, the app-icon tile right with a soft indigo glow.
-- Services: three cards, the first in indigo.
-- Work: Off White section with white project cards; each picture window shows the mark until a real image replaces it.
-- Process: three columns with outlined step numbers and a short indigo rule.
-- Contact: a rounded indigo panel with a faint white mark in the corner.
-
-## Shapes
-Rounded but not pill-shaped: 12px buttons, 8px chips, 20px cards, 28px panels, 22% on the icon tile.
-
-## Do / Don't
-- Do keep sections dark, with the one Off White Work section for contrast.
-- Do use the real logo files, never retyped text in place of the mark.
-- Don't add new colours outside the four brand colours and the panel tone.
+## Files
+All tokens live in the `:root` block at the top of the `<style>` in `index.html`. `images/icon.png` and `images/logo-lockup.png` are from the earlier indigo brand; the lockup is no longer used, and the icon (favicon and share image) should be replaced with a monochrome JS&Co. version when one is available.
