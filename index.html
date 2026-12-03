@@ -261,11 +261,166 @@
   footer .wordmark small { font-size: .62rem; font-weight: 500; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); }
   footer img { height: 34px; width: auto; }
 
+  /* ---------- Motion, depth and 3D ---------- */
+  /* Film grain over the whole page for a printed, tactile finish. */
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: 65; pointer-events: none; opacity: .045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Opening curtain (first visit per session). */
+  .loading body::before { content: ""; position: fixed; inset: 0; z-index: 99; background: var(--black); }
+  .loader {
+    position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+    background: var(--black); color: var(--ivory); clip-path: inset(0 0 0 0);
+    transition: clip-path 1000ms cubic-bezier(.76, 0, .24, 1);
+  }
+  .loader.out { clip-path: inset(0 0 100% 0); }
+  .loader .lw { display: grid; justify-items: center; gap: 20px; }
+  .loader b { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 500; letter-spacing: -0.02em; }
+  .loader .bar { width: 180px; height: 1px; background: var(--line-dark); overflow: hidden; }
+  .loader .bar i { display: block; height: 100%; background: var(--ivory); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+  .loader small { font-size: .68rem; font-weight: 500; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); font-variant-numeric: tabular-nums; }
+
+  /* Hero intro: the headline flips up word by word in 3D. */
+  .hero h1 { perspective: 900px; }
+  .hero h1 .w { display: inline-block; transform-origin: 50% 100%; transition: transform 1200ms var(--ease) var(--d, 0ms), opacity 900ms var(--ease) var(--d, 0ms); }
+  .intro .hero h1:not(.split) { opacity: 0; }
+  .intro .hero h1 .w { opacity: 0; transform: translateY(70%) rotateX(-90deg); }
+  .hero .eyebrow, .hero .lead, .hero .actions { transition: opacity 1000ms var(--ease) var(--d, 0ms), transform 1000ms var(--ease) var(--d, 0ms); }
+  .intro .hero .eyebrow, .intro .hero .lead, .intro .hero .actions { opacity: 0; transform: translateY(24px); }
+  .intro .tile { opacity: 0; transform: scale(.94); }
+  .tile { transition: opacity 1400ms var(--ease) 300ms, transform 500ms var(--ease); }
+
+  /* Hairline scroll progress bar. */
+  .progress {
+    position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; pointer-events: none;
+    background: var(--ivory); mix-blend-mode: difference; transform-origin: 0 50%; transform: scaleX(0);
+  }
+
+  /* Scroll reveal: blocks tip up out of the page in 3D. Only with JS. */
+  .js .reveal {
+    opacity: 0; transform: perspective(1200px) translateY(56px) rotateX(16deg); transform-origin: 50% 0;
+    transition: opacity 900ms var(--ease) var(--d, 0ms), transform 1100ms var(--ease) var(--d, 0ms);
+  }
+  .js .reveal.in { opacity: 1; transform: perspective(1200px) translateY(0) rotateX(0); }
+
+  /* Hero tile: a live 3D particle monogram (WebGL), with the flat logo as fallback. */
+  .tile {
+    cursor: pointer; max-width: 500px; animation: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(245,241,230,.07), transparent 60%), var(--black);
+  }
+  .tile canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
+  .tile img { transition: transform 500ms var(--ease), opacity 600ms var(--ease); }
+  .tile.gl img { opacity: 0; }
+  .tile .hint3d {
+    position: absolute; left: 18px; bottom: 16px; z-index: 2; font-size: .62rem; font-weight: 500;
+    letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); opacity: 0; transition: opacity 600ms var(--ease);
+  }
+  .tile.gl .hint3d { opacity: 1; }
+  .tile.spin:not(.gl) img { animation: spin 1000ms var(--ease); }
+  .tile.spin::before { animation: ring 1000ms var(--ease); }
+  @keyframes spin { from { rotate: y 0deg; } to { rotate: y 360deg; } }
+  @keyframes ring { 0% { scale: 1; border-color: var(--line-dark); } 40% { scale: 1.12; border-color: var(--grey); } 100% { scale: 1; border-color: var(--line-dark); } }
+
+  /* Crossing ticker bands. */
+  .bands { position: relative; height: clamp(220px, 24vw, 340px); overflow: hidden; border-top: 1px solid var(--line-dark); display: grid; align-items: center; }
+  .band { position: absolute; left: -6%; right: -6%; overflow: hidden; padding: .35em 0; font-size: clamp(1.7rem, 4.2vw, 3.6rem); }
+  .band.a { z-index: 1; background: var(--ivory); color: var(--black); transform: rotate(-4deg); }
+  .band.b { background: #161616; color: var(--ivory); border-block: 1px solid var(--line-dark); transform: rotate(4deg); }
+  .band-track { display: flex; width: max-content; will-change: transform; }
+  .band span { display: inline-flex; align-items: center; gap: .55em; padding-right: .55em; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; }
+  .band span::after { content: ""; width: .42em; height: .42em; border: 1px solid; border-radius: 50%; flex: none; }
+  .band.a span::after { border-color: var(--black); }
+  .band.b span { color: transparent; -webkit-text-stroke: 1px var(--ivory); }
+  .band.b span::after { border-color: var(--grey); }
+
+  /* Service cards: 3D tilt with layered depth and a light that follows the pointer. */
+  .card {
+    position: relative; transform-style: preserve-3d;
+    transition: background-color var(--dur) var(--ease), transform 600ms var(--ease);
+    background-image: radial-gradient(360px circle at var(--mx, -999px) var(--my, -999px), rgba(245,241,230,.07), transparent 65%);
+  }
+  .card.feature { background-image: radial-gradient(360px circle at var(--mx, -999px) var(--my, -999px), rgba(11,11,11,.07), transparent 65%); }
+  .card:hover { z-index: 2; }
+  .card > * { transition: transform 600ms var(--ease); }
+  .card.lift .num { transform: translateZ(30px); }
+  .card.lift h3 { transform: translateZ(60px); }
+  .card.lift p { transform: translateZ(32px); }
+  .card.lift .chips { transform: translateZ(46px); }
+
+  /* Buttons drift toward the pointer. */
+  .btn { transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), transform 300ms var(--ease); }
+
+  /* Project plates: tilt in 3D; each window holds a small gyroscope of orbiting rings. */
+  .plate { transition: border-color var(--dur) var(--ease), transform 700ms var(--ease); }
+  .plate .window .mark { position: relative; z-index: 1; transition: transform 600ms var(--ease); }
+  .plate .window::before, .plate .window::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: min(64%, 340px); aspect-ratio: 1; pointer-events: none;
+    border: 1px solid rgba(245,241,230,.14); border-top-color: rgba(245,241,230,.7); border-radius: 50%;
+    translate: -50% -50%; transform: perspective(700px) rotateX(72deg) rotateZ(0deg);
+    animation: orbit-x 9s linear infinite;
+  }
+  .plate .window::after { width: min(48%, 250px); transform: perspective(700px) rotateY(70deg) rotateZ(0deg); animation: orbit-y 12s linear infinite reverse; }
+  .plate:nth-child(3) .window::before, .plate:nth-child(3) .window::after { border-color: rgba(11,11,11,.16); border-top-color: rgba(11,11,11,.7); }
+  .plate .window:has(> img:not(.mark))::before, .plate .window:has(> img:not(.mark))::after { display: none; }
+  @keyframes orbit-x { to { transform: perspective(700px) rotateX(72deg) rotateZ(360deg); } }
+  @keyframes orbit-y { to { transform: perspective(700px) rotateY(70deg) rotateZ(360deg); } }
+
+  /* Process: extruded 3D numerals that swing as they scroll past. */
+  .step::before {
+    display: inline-block; font-weight: 400; color: var(--ivory); transform-origin: 0 50%;
+    transform: perspective(700px) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg));
+    text-shadow: 1px 1px 0 #3a3a3a, 2px 2px 0 #343434, 3px 3px 0 #2e2e2e, 4px 4px 0 #282828, 5px 5px 0 #232323, 6px 6px 0 #1e1e1e, 7px 7px 0 #191919, 8px 8px 0 #141414, 9px 9px 18px rgba(0,0,0,.6);
+  }
+  .step::after { transition: width 900ms var(--ease) 200ms; }
+  .js .step:not(.drawn)::after { width: 0; }
+  .step:hover::after { width: 100%; transition-delay: 0s; }
+
+  /* About: a receding architectural portal; the arches shift at different depths. */
+  .portrait { transition: transform 700ms var(--ease); }
+  .portrait .arch {
+    position: absolute; left: calc(12% + var(--i) * 7%); right: calc(12% + var(--i) * 7%); top: calc(12% + var(--i) * 7%); bottom: -1px;
+    border: 1px solid var(--line-dark); border-bottom: 0; border-radius: 999px 999px 0 0; pointer-events: none;
+    transition: transform 700ms var(--ease), border-color 400ms var(--ease);
+  }
+  .portrait::before, .portrait .mark { transition: border-color 400ms var(--ease), transform 700ms var(--ease); }
+  .portrait:hover::before, .portrait:hover .arch { border-color: #474747; }
+
+  /* Contact panel: tilts toward the pointer; its ring follows. */
+  .close .panel { transition: transform 700ms var(--ease); }
+  .close .panel::before { translate: var(--tx, 0) var(--ty, 0); transition: translate 900ms var(--ease); }
+
+  /* Cursor ring (mouse and trackpad only). */
+  .cursor {
+    position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none;
+    width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+    border: 1px solid var(--ivory); mix-blend-mode: difference; opacity: 0;
+    transition: width 250ms var(--ease), height 250ms var(--ease), margin 250ms var(--ease), opacity 250ms var(--ease);
+  }
+  .cursor.on { opacity: 1; }
+  .cursor.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+
+  /* Easter egg: type "space" (or tap the header logo five times). */
+  .stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1200ms var(--ease); }
+  .space .stars { opacity: 1; }
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; z-index: 80; translate: -50% 12px; opacity: 0; pointer-events: none;
+    padding: 12px 18px; border-radius: var(--radius); background: var(--black); color: var(--ivory); border: 1px solid var(--line-dark);
+    font-size: .72rem; font-weight: 500; letter-spacing: var(--track-label); text-transform: uppercase; white-space: nowrap;
+    transition: opacity 300ms var(--ease), translate 300ms var(--ease);
+  }
+  .toast.show { opacity: 1; translate: -50% 0; }
+  footer .hint { flex-basis: 100%; font-size: .75rem; color: var(--grey); }
+  footer kbd { font: inherit; padding: 1px 6px; border: 1px solid var(--line-dark); border-radius: var(--radius); color: var(--grey); }
+
   /* ---------- Small screens ---------- */
   @media (max-width: 900px) {
     .top nav { display: none; }
     .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 32px; }
-    .tile { justify-self: center; max-width: 240px; order: -1; }
+    .tile { justify-self: center; max-width: 340px; order: -1; }
+    .band.a { transform: rotate(-9deg); }
+    .band.b { transform: rotate(9deg); }
     .section-head, .about .wrap, .cards, .steps, .plates { grid-template-columns: 1fr; }
     .card + .card { border-left: 0; border-top: 1px solid var(--line-dark); }
     .plate:first-child { grid-column: auto; flex-direction: column; }
@@ -283,6 +438,16 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
+<script>
+  /* Set up the intro before first paint. A safety net removes it if the main script never runs. */
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var d = document.documentElement, seen = false;
+    try { seen = sessionStorage.getItem("jsco-seen"); } catch (e) {}
+    d.classList.add("intro");
+    if (!seen) d.classList.add("loading");
+    setTimeout(function () { d.classList.remove("intro", "loading"); }, 5000);
+  }
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -316,8 +481,14 @@
         <a href="#work" class="link">See the work</a>
       </div>
     </div>
-    <div class="tile" aria-hidden="true"><img src="images/logo-mark.png" alt="" width="309" height="181"></div>
+    <div class="tile" aria-hidden="true"><img src="images/logo-mark.png" alt="" width="309" height="181"><span class="hint3d">Move · Click</span></div>
   </section>
+
+  <!-- Crossing ticker bands (decorative; the same words appear in Services) -->
+  <div class="bands" aria-hidden="true">
+    <div class="band a"><div class="band-track"><span>AI content production</span><span>Social media management</span><span>Australian launch planning</span><span>Creating Space for Growth.</span><span>AI content production</span><span>Social media management</span><span>Australian launch planning</span><span>Creating Space for Growth.</span></div></div>
+    <div class="band b"><div class="band-track"><span>Instagram</span><span>TikTok</span><span>Facebook</span><span>Meta Ads</span><span>AI workflows</span><span>Based in Australia</span><span>Instagram</span><span>TikTok</span><span>Facebook</span><span>Meta Ads</span><span>AI workflows</span><span>Based in Australia</span></div></div>
+  </div>
 
   <!-- SERVICES -->
   <section id="services" class="services" aria-labelledby="services-title">
@@ -425,7 +596,7 @@
     <div class="wrap">
       <!-- PHOTO: replace the <img class="mark"> with
            <img src="images/jake.jpg" alt="Jake" width="800" height="1000"> -->
-      <div class="portrait"><img class="mark" src="images/logo-mark.png" alt="" width="309" height="181" loading="lazy"></div>
+      <div class="portrait"><span class="arch" style="--i:1"></span><span class="arch" style="--i:2"></span><span class="arch" style="--i:3"></span><img class="mark" src="images/logo-mark.png" alt="" width="309" height="181" loading="lazy"></div>
       <div>
         <span class="eyebrow">About</span>
         <h2 id="about-title">About Jake</h2>
@@ -459,11 +630,527 @@
     <span class="wordmark"><b>Jake&#8217;s Space &amp; Co.</b><small>Creating Space for Growth.</small></span>
     <a href="guide/" class="link">Client guide: how working with me works</a>
     <span>© <span id="year">2026</span> JS&amp;Co. · Based in Australia</span>
+    <span class="hint">Psst. Type <kbd>space</kbd> anywhere, or tap the logo up top five times.</span>
   </div>
 </footer>
 
+<div class="progress" aria-hidden="true"></div>
+<div class="toast" role="status" aria-live="polite"></div>
+
 <script>
+(() => {
   document.getElementById('year').textContent = new Date().getFullYear();
+  const root = document.documentElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const signal = name => { window['__jsco_' + name] = true; dispatchEvent(new Event('jsco:' + name)); };
+
+  /* ---------- Opening curtain + 3D headline intro ---------- */
+  const h1 = document.querySelector('.hero h1');
+  if (!calm) {
+    // Wrap every word of the headline so each can flip up on its own
+    const split = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType !== 3) return split(n);
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) return frag.append(part);
+        const s = document.createElement('span');
+        s.className = 'w'; s.textContent = part; frag.append(s);
+      });
+      n.replaceWith(frag);
+    });
+    split(h1);
+    h1.classList.add('split');
+    const words = h1.querySelectorAll('.w');
+    words.forEach((w, i) => w.style.setProperty('--d', 120 + i * 70 + 'ms'));
+    const after = 120 + words.length * 70;
+    document.querySelector('.hero .eyebrow').style.setProperty('--d', '0ms');
+    document.querySelector('.hero .lead').style.setProperty('--d', after + 'ms');
+    document.querySelector('.hero .actions').style.setProperty('--d', after + 150 + 'ms');
+  }
+  const startIntro = () => { root.classList.remove('intro'); signal('intro'); };
+
+  if (root.classList.contains('loading')) {
+    const loader = document.createElement('div');
+    loader.className = 'loader';
+    loader.setAttribute('aria-hidden', 'true');
+    loader.innerHTML = '<div class="lw"><b>Jake&#8217;s Space &amp; Co.</b><span class="bar"><i></i></span><small>000</small></div>';
+    document.body.append(loader);
+    root.classList.remove('loading');
+    try { sessionStorage.setItem('jsco-seen', '1'); } catch (e) {}
+    const bar = loader.querySelector('i'), count = loader.querySelector('small');
+    const t0 = performance.now(), dur = 1100;
+    (function tick(now) {
+      const p = clamp((now - t0) / dur, 0, 1), e = 1 - Math.pow(1 - p, 3);
+      bar.style.setProperty('--p', e);
+      count.textContent = String(Math.round(e * 100)).padStart(3, '0');
+      if (p < 1) return requestAnimationFrame(tick);
+      loader.classList.add('out');
+      setTimeout(startIntro, 350);
+      setTimeout(() => loader.remove(), 1100);
+    })(t0);
+  } else {
+    requestAnimationFrame(() => requestAnimationFrame(startIntro));
+  }
+
+  /* ---------- Scroll progress hairline ---------- */
+  const bar = document.querySelector('.progress');
+  const onScroll = () => {
+    const max = root.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? clamp(scrollY / max, 0, 1) : 0})`;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- 3D scroll reveals, staggered inside each group ---------- */
+  if (!calm && 'IntersectionObserver' in window) {
+    root.classList.add('js');
+    const targets = document.querySelectorAll('.section-head, .card, .plate, .step, .portrait, .about .wrap > div:last-child, .close .panel');
+    targets.forEach(el => {
+      const i = [...el.parentElement.children].indexOf(el);
+      if (el.matches('.card, .plate, .step')) el.style.setProperty('--d', i * 130 + 'ms');
+      el.classList.add('reveal');
+    });
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(({ isIntersecting, target: el }) => {
+        if (!isIntersecting) return;
+        io.unobserve(el);
+        el.classList.add('in');
+        if (el.matches('.step')) el.classList.add('drawn');
+        // Hand control back to the normal hover styles once it has arrived
+        setTimeout(() => { el.classList.remove('reveal', 'in'); el.style.removeProperty('--d'); }, 1500);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(el => io.observe(el));
+  }
+
+  /* ---------- Toast ---------- */
+  const toastEl = document.querySelector('.toast');
+  let toastTimer;
+  const toast = msg => {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+  };
+
+  /* ---------- Hero tile: click to burst / spin ---------- */
+  const tile = document.querySelector('.tile');
+  const tileImg = tile.querySelector('img');
+  tile.addEventListener('click', () => {
+    tile.classList.remove('spin');
+    void tile.offsetWidth;
+    tile.classList.add('spin');
+    dispatchEvent(new Event('jsco:burst'));
+  });
+  tile.addEventListener('animationend', e => { if (e.animationName === 'ring') tile.classList.remove('spin'); });
+
+  /* ---------- Crossing ticker bands (speed reacts to scrolling) ---------- */
+  const bands = document.querySelector('.bands');
+  if (bands) {
+    const tracks = [...bands.querySelectorAll('.band-track')];
+    tracks.forEach(t => t.innerHTML += t.innerHTML); // two copies for a seamless loop
+    const offs = tracks.map(() => 0);
+    let lastY = scrollY, boost = 0, bandsOn = true;
+    new IntersectionObserver(([e]) => { bandsOn = e.isIntersecting; }).observe(bands);
+    const run = () => {
+      const dy = scrollY - lastY; lastY = scrollY;
+      boost = boost * 0.9 + dy * 0.12;
+      if (bandsOn && !calm) tracks.forEach((t, i) => {
+        const half = t.scrollWidth / 2, dir = i ? 1 : -1;
+        offs[i] += dir * (0.6 + Math.abs(boost)) * (boost < -0.5 ? -1 : 1);
+        if (offs[i] <= -half) offs[i] += half;
+        if (offs[i] > 0) offs[i] -= half;
+        t.style.transform = `translate3d(${offs[i]}px,0,0)`;
+      });
+      requestAnimationFrame(run);
+    };
+    if (!calm) { tracks[1].style.transform = `translate3d(${-tracks[1].scrollWidth / 4}px,0,0)`; offs[1] = -tracks[1].scrollWidth / 4; requestAnimationFrame(run); }
+  }
+
+  /* ---------- Process numerals swing in 3D as they pass through the screen ---------- */
+  const steps = [...document.querySelectorAll('.step')];
+  if (!calm) {
+    const swing = () => {
+      steps.forEach(s => {
+        const r = s.getBoundingClientRect();
+        const p = clamp((r.top + r.height / 2) / innerHeight, -0.2, 1.2) - 0.5; // -0.7 top … +0.7 bottom
+        s.style.setProperty('--ry', (p * -70).toFixed(2) + 'deg');
+        s.style.setProperty('--rx', (p * 24).toFixed(2) + 'deg');
+      });
+    };
+    addEventListener('scroll', () => requestAnimationFrame(swing), { passive: true });
+    swing();
+  }
+
+  /* ---------- Pointer-driven 3D (mouse and trackpad only) ---------- */
+  const tilt = (el, max, onMove, onLeave) => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      if (max) el.style.transform = `perspective(1000px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg)`;
+      onMove && onMove(x, y, e, r);
+    });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; onLeave && onLeave(); });
+  };
+
+  if (fine && !calm) {
+    // Hero tile spotlight (+ flat tilt only when the 3D logo is not running)
+    tile.addEventListener('pointermove', e => {
+      const r = tile.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      tile.style.setProperty('--mx', x * 100 + '%');
+      tile.style.setProperty('--my', y * 100 + '%');
+      if (tile.classList.contains('gl')) return;
+      tile.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 12}deg)`;
+      tileImg.style.transform = `translate3d(${(x - 0.5) * 22}px, ${(y - 0.5) * 22}px, 0)`;
+    });
+    tile.addEventListener('pointerleave', () => { tile.style.transform = ''; tileImg.style.transform = ''; });
+
+    // Service cards: tilt, layered depth and a following light
+    document.querySelectorAll('.card').forEach(c => tilt(c, 9, (x, y, e, r) => {
+      c.classList.add('lift');
+      c.style.setProperty('--mx', e.clientX - r.left + 'px');
+      c.style.setProperty('--my', e.clientY - r.top + 'px');
+    }, () => c.classList.remove('lift')));
+
+    // Project plates: gentle tilt; the monogram floats in front of its orbits
+    document.querySelectorAll('.plate').forEach(p => {
+      const m = p.querySelector('.window .mark');
+      tilt(p, 4, (x, y) => { if (m) m.style.transform = `translate(${x * 36}px, ${y * 36}px) scale(1.06)`; },
+        () => { if (m) m.style.transform = ''; });
+    });
+
+    // About: the portal arches shift at different depths
+    const portrait = document.querySelector('.portrait');
+    const arches = [...portrait.querySelectorAll('.arch')], pmark = portrait.querySelector('.mark');
+    tilt(portrait, 8, (x, y) => {
+      arches.forEach((a, i) => { a.style.transform = `translate(${-x * (i + 1) * 9}px, ${-y * (i + 1) * 7}px)`; });
+      pmark.style.transform = `translate(${-x * 44}px, ${-y * 30}px) scale(1.05)`;
+    }, () => { arches.forEach(a => { a.style.transform = ''; }); pmark.style.transform = ''; });
+
+    // Contact panel: slight tilt, the big ring follows the pointer
+    const panel = document.querySelector('.close .panel');
+    tilt(panel, 3, (x, y) => { panel.style.setProperty('--tx', x * 120 + 'px'); panel.style.setProperty('--ty', y * 120 + 'px'); },
+      () => { panel.style.removeProperty('--tx'); panel.style.removeProperty('--ty'); });
+
+    // Magnetic buttons
+    document.querySelectorAll('.btn').forEach(b => {
+      b.addEventListener('pointermove', e => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.2}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+    });
+
+    // Cursor ring that trails the pointer and grows over anything interactive
+    const ring = document.createElement('div');
+    ring.className = 'cursor';
+    ring.setAttribute('aria-hidden', 'true');
+    document.body.append(ring);
+    let tx = -100, ty = -100, cx = -100, cy = -100;
+    addEventListener('pointermove', e => {
+      tx = e.clientX; ty = e.clientY;
+      ring.classList.add('on');
+      ring.classList.toggle('big', !!e.target.closest('a, button, .tile, .card, .plate, .portrait'));
+    }, { passive: true });
+    root.addEventListener('mouseleave', () => ring.classList.remove('on'));
+    (function follow() {
+      cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
+      ring.style.transform = `translate(${cx}px, ${cy}px)`;
+      requestAnimationFrame(follow);
+    })();
+  }
+
+  /* ---------- Easter egg: a field of stars behind the page ---------- */
+  const sky = document.createElement('canvas');
+  sky.className = 'stars';
+  sky.setAttribute('aria-hidden', 'true');
+  document.body.prepend(sky);
+  const ctx = sky.getContext('2d');
+  let stars = [], spaceOn = false, frame, px = 0, py = 0;
+  const fit = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    sky.width = innerWidth * dpr; sky.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  const seed = () => {
+    stars = Array.from({ length: Math.round(innerWidth * innerHeight / 4500) }, () => ({
+      x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+      z: Math.random() * 0.9 + 0.1, t: Math.random() * Math.PI * 2
+    }));
+  };
+  const draw = () => {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const s of stars) {
+      if (!calm) {
+        s.y -= s.z * 0.25; s.t += 0.02;
+        if (s.y < -4) { s.y = innerHeight + 4; s.x = Math.random() * innerWidth; }
+      }
+      const a = 0.25 + 0.55 * s.z * (0.6 + 0.4 * Math.sin(s.t));
+      ctx.fillStyle = `rgba(245,241,230,${a.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(s.x + px * s.z * 24, s.y + py * s.z * 24, s.z * 1.6 + 0.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (spaceOn && !calm) frame = requestAnimationFrame(draw);
+  };
+  const toggleSpace = () => {
+    spaceOn = !spaceOn;
+    root.classList.toggle('space', spaceOn);
+    dispatchEvent(new Event('jsco:burst'));
+    if (spaceOn) {
+      fit(); seed(); draw();
+      toast('Creating Space for Growth.');
+    } else {
+      cancelAnimationFrame(frame);
+      toast('Back to earth.');
+    }
+  };
+  addEventListener('resize', () => { if (spaceOn) { fit(); seed(); if (calm) draw(); } });
+  addEventListener('pointermove', e => { px = e.clientX / innerWidth - 0.5; py = e.clientY / innerHeight - 0.5; }, { passive: true });
+
+  let typed = '';
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, [contenteditable]')) return;
+    if (e.key === 'Escape' && spaceOn) return toggleSpace();
+    if (e.key.length !== 1) return;
+    typed = (typed + e.key.toLowerCase()).slice(-5);
+    if (typed === 'space') { typed = ''; toggleSpace(); }
+  });
+
+  let taps = 0, tapTimer;
+  document.querySelector('.top .brand img').addEventListener('click', () => {
+    taps++;
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(() => { taps = 0; }, 1500);
+    if (taps === 5) { taps = 0; toggleSpace(); }
+  });
+
+  /* ---------- A little note in the browser tab when someone switches away ---------- */
+  const title = document.title;
+  document.addEventListener('visibilitychange', () => {
+    document.title = document.hidden ? 'There’s still space for you. | JS&Co.' : title;
+  });
+})();
+</script>
+
+<!-- 3D particle monogram: plain WebGL, no libraries. If WebGL is unavailable the flat logo stays. -->
+<script>
+(() => {
+  const tile = document.querySelector('.tile');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small = innerWidth < 700;
+  const canvas = document.createElement('canvas');
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
+  if (!gl) return;
+
+  /* The JS monogram as a 155 x 91 bitmask (1 bit per cell), traced from images/logo-mark.png */
+  const MASK = '155,91,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P////////8fAAAAAAAAAAAAAOD/////////fwAAAAAAAAAAAACA//////////8DAAAAAAAAAAAAAP//////////DwAAAAAAAAAAAAD8/////////z8AAAAAAAAAAAAA8P//////////AQAAAAAAAAAAAMD//////////wcAAAAAAAAAAAAA/v////////8fAAAAAAAAAAAAAPj/////////fwAAAAAAAAAAAADA//////////8DAAAAAAAAAAAAAP//////////DwAAAAAAAAAAAAD4/////////z8AAAAAAAAAAAAAwP//////////AQAAAAAAAAAAAAD//////////wcAAAAAAAAAAAAA+P////////8fAAAAAAAAAAAAAMD/////////fwAAAAAAAAAAAAAA//////////8DAAAAAAAAAAAAAPj/////////DwAAAAAAAAAAAADA/////////z8AAAAAAAAAAAAAAP7/////////AQAAAAAAAAAAAAD4/////////wcAAAAAAAAAAP7/PwAAAAAAAAAAAAAAAAAAAAD4//8BAAAAAAAAAAAAAAAAAAAAwP//BwAAAAAAAAAAAAAAAAAAAAD//z8AAAAAAAAAAAAAAAAAAAAA+P//AQAAAAAAAAAAAAAAAAAAAMD//wcAAAAAAAAAAAAAAAAAAAAA//8/AAAAAAAAAAAAAAAAAAAAAPj//wAAAAAAAAAAAAAAAAAAAADA//8HAAAAAAAAAAAAAAAAAAAAAP//PwAAAAAAAAAAAAAAAAAAAAD4//8AAAAAAAAAAAAAAAAAAAAAwP//BwAAAAAAAAAAAAAAAAAAAAD//z8AAAAAAAAAAAAAAAAAAAAA+P//AfD//////wAAAAAAAAAAAMD//weA//////8/AAAAAAAAAAAA//8/APz//////wcAAAAAAAAAAPj//wHA////////AAAAAAAAAADA//8HAP7//////w8AAAAAAAAAAP//PwDw////////AAAAAAAAAAD4//8AAP///////x8AAAAAAAAAwP//BwD4////////AQAAAAAAAAD//z8AgP///////w8AAAAAAAAA+P//AQD8////////AAAAAAAAAMD//wcAwP///////w8AAAAAAAAA//8/AAD8//////9/AAAAAAAAAPj//wEA4P///////wcAAAAAAADA//8HAAD+//////8/AAAAAAAAAP//PwAA4P///////wEAAAAAAAD4//8BAAD+//////8fAAAAAAAAwP//BwAAwP///////wAAAAAAAAD//z8AAAD8//////8HAAAAAAAA+P//AQAAgP//////PwAAAAAAAMD//wcAAADw//////8BAAAAAAAA//8/AAAAAPz/////DwAAAAAAAPj//wEAAAAAAPz//38AAAAAAADA//8HAAAAAAAA/v//AwAAAAAAAP7/PwAAAAAAAOD//x8AAAAAAAD4//8BAAAAAAAA/P//AAAAAAAAwP//BwAAAAAAAMD//wMAAAAAAAD//z8AAAAAAAAA/v8fAAAAAAAA+P//AQAAAAAAAOD//wAAAAAAAOD//wcAAAAAAAAA//8HAAAAAAAA//8/AAAAAAAAAPD/HwAAAAAAAPz//wEAAAAAAACA//8AAAAAAADw//8HAAAAAAAAAPz/AwAAAAAA4P//PwAAAAAAAADg/x8AAAAAAOD///8AAAAAAAAAAP9/AACA////////B8D//////////wMAAP7//////x8A//////////8PAAD4////////APj/////////fwAAwP///////wPg//////////8BAAD+//////8fAP//////////BwAA+P//////fwD8/////////z8AAMD///////8B4P//////////AAAA/v//////BwD//////////wMAAPj//////z8A/P////////8PAADA////////AOD/////////PwAAAP7//////wOA//////////8AAADw//////8PAPz/////////AwAAwP//////PwDg/////////w8AAAD+//////8AgP////////8/AAAA8P//////AQD8/////////wAAAMD//////wcA8P////////8BAAAA/v////8fAID/////////BwAAAPD/////PwAA/P///////w8AAADA/////38AAPD///////8fAAAAAP7///9/AACA////////HwAAAADw////fwAAAP7//////x8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+  const [MW, MH, b64] = MASK.split(',');
+  const W = +MW, H = +MH, bits = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const on = (x, y) => (bits[(y * W + x) >> 3] >> ((y * W + x) & 7)) & 1;
+
+  const CELL = 1.5, rnd = (a, b) => a + Math.random() * (b - a);
+  const keep = small ? 0.38 : 0.6, layers = 2;
+  const logo = [];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    if (!on(x, y)) continue;
+    // Edge cells are always kept so the letterforms stay crisp
+    const edge = !(x && y && x < W - 1 && y < H - 1 && on(x - 1, y) && on(x + 1, y) && on(x, y - 1) && on(x, y + 1));
+    if (!edge && Math.random() > keep) continue;
+    for (let l = 0; l < layers; l++) logo.push([(x - W / 2 + rnd(-.4, .4)) * CELL, -(y - H / 2 + rnd(-.4, .4)) * CELL, rnd(-11, 11), edge]);
+  }
+  const NL = logo.length;
+  const RINGS = [
+    { r: 168, n: small ? 150 : 240, rx: 1.15, ry: 0.25, sp: 0.18 },
+    { r: 192, n: small ? 170 : 280, rx: 0.35, ry: 1.2, sp: -0.13 },
+    { r: 214, n: small ? 190 : 300, rx: 1.45, ry: -0.6, sp: 0.09 }
+  ];
+  const NR = RINGS.reduce((s, r) => s + r.n, 0);
+  const ND = small ? 160 : 320;
+  const N = NL + NR + ND;
+
+  // Per-point data: position (xyz) and look (size, alpha)
+  const pos = new Float32Array(N * 3), look = new Float32Array(N * 2);
+  const vel = new Float32Array(NL * 3), tgt = new Float32Array(NL * 3);
+  for (let i = 0; i < NL; i++) {
+    const [x, y, z, edge] = logo[i];
+    tgt.set([x, y, z], i * 3);
+    // Start scattered far out in "space"; they fly in to form the logo
+    const t = Math.random() * Math.PI * 2, u = rnd(-1, 1), R = rnd(380, 900), s = Math.sqrt(1 - u * u);
+    pos.set(calm ? [x, y, z] : [R * s * Math.cos(t), R * s * Math.sin(t), R * u], i * 3);
+    look.set([edge ? 2.5 : rnd(1.6, 2.4), edge ? 1 : rnd(.55, .9)], i * 2);
+  }
+  let k = NL;
+  RINGS.forEach(ring => {
+    const cx = Math.cos(ring.rx), sx = Math.sin(ring.rx), cy = Math.cos(ring.ry), sy = Math.sin(ring.ry);
+    ring.m = [cy, 0, -sy, sx * sy, cx, sx * cy]; // plane basis vectors (u, v)
+    ring.start = k;
+    for (let j = 0; j < ring.n; j++, k++) {
+      const f = j / ring.n, comet = Math.pow(f, 6); // a bright "comet" segment travels round each orbit
+      look.set([1.3 + comet * 2.4, 0.16 + comet * 0.84], k * 2);
+    }
+  });
+  for (let j = 0; j < ND; j++, k++) {
+    const t = Math.random() * Math.PI * 2, u = rnd(-1, 1), R = rnd(260, 720), s = Math.sqrt(1 - u * u);
+    pos.set([R * s * Math.cos(t), R * s * Math.sin(t), R * u], k * 3);
+    look.set([rnd(.8, 1.8), rnd(.12, .4)], k * 2);
+  }
+
+  /* Shaders: round, soft-edged points that dim with distance */
+  const vs = `
+    attribute vec3 p; attribute vec2 s;
+    uniform mat3 rot; uniform float cam, f, aspect, px;
+    varying float a;
+    void main() {
+      vec3 q = rot * p;
+      float w = cam - q.z;
+      gl_Position = vec4(q.x * f / aspect, q.y * f, 0.0, w);
+      gl_PointSize = s.x * px * cam / w;
+      a = s.y * clamp(1.5 - w / cam * 0.75, 0.15, 1.0);
+    }`;
+  const fs = `
+    precision mediump float;
+    varying float a;
+    void main() {
+      float d = length(gl_PointCoord - 0.5);
+      float o = smoothstep(0.5, 0.12, d) * a;
+      if (o < 0.01) discard;
+      gl_FragColor = vec4(vec3(0.961, 0.945, 0.902) * o, o);
+    }`;
+  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+  const buf = (data, name, size, usage) => {
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, usage);
+    const loc = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+    return b;
+  };
+  const posBuf = buf(pos, 'p', 3, gl.DYNAMIC_DRAW);
+  buf(look, 's', 2, gl.STATIC_DRAW);
+  const U = n => gl.getUniformLocation(prog, n);
+  const uRot = U('rot'), uCam = U('cam'), uF = U('f'), uAspect = U('aspect'), uPx = U('px');
+  const CAM = 620, F = 1 / Math.tan(17 * Math.PI / 180);
+  gl.uniform1f(uCam, CAM); gl.uniform1f(uF, F);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+  const rotM = (rx, ry, rz) => {
+    const a = Math.cos(rx), b = Math.sin(rx), c = Math.cos(ry), d = Math.sin(ry), e = Math.cos(rz), g = Math.sin(rz);
+    // R = Rz * Ry * Rx, column-major
+    return new Float32Array([
+      e * c, g * c, -d,
+      e * d * b - g * a, g * d * b + e * a, c * b,
+      e * d * a + g * b, g * d * a - e * b, c * a
+    ]);
+  };
+
+  let dpr = 1, aspect = 1;
+  const size = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    const w = tile.clientWidth, h = tile.clientHeight;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    aspect = w / h;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform1f(uAspect, aspect);
+    gl.uniform1f(uPx, dpr * (w / 440));
+    if (calm) render(0);
+  };
+
+  /* Interaction state */
+  let rx = 0, ry = 0, trx = 0, try_ = 0;            // group rotation (current / target)
+  let mx = 9999, my = 9999, over = false;            // pointer on the logo plane
+  let gather = calm ? 1 : 0, started = calm;         // how strongly points are pulled home
+  addEventListener('pointermove', e => {
+    const r = tile.getBoundingClientRect();
+    const nx = (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2), ny = (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2);
+    try_ = Math.max(-1, Math.min(1, nx)) * 0.75;
+    trx = Math.max(-1, Math.min(1, ny)) * 0.5;
+    over = e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
+    const half = CAM / F;
+    mx = ((e.clientX - r.left) / r.width * 2 - 1) * half * aspect;
+    my = -((e.clientY - r.top) / r.height * 2 - 1) * half;
+  }, { passive: true });
+  tile.addEventListener('pointerleave', () => { over = false; });
+  const burst = () => {
+    if (calm) return;
+    for (let i = 0; i < NL; i++) {
+      const j = i * 3, x = pos[j], y = pos[j + 1], z = pos[j + 2], d = Math.hypot(x, y, z) || 1, f = rnd(16, 36);
+      vel[j] += x / d * f; vel[j + 1] += y / d * f; vel[j + 2] += z / d * f + rnd(-6, 6);
+    }
+  };
+  addEventListener('jsco:burst', burst);
+  const begin = () => { started = true; };
+  if (window.__jsco_intro) begin(); else addEventListener('jsco:intro', begin, { once: true });
+
+  /* Physics + draw */
+  let t = 0;
+  const render = dt => {
+    t += dt;
+    if (!calm) {
+      if (started) gather = Math.min(1, gather + dt * 0.45);
+      const kSpring = 0.012 + gather * 0.03, damp = 0.86, R = 52, R2 = R * R;
+      // undo the group rotation (approximately) so the pointer lines up with the points
+      const lx = mx * Math.cos(ry) , ly = my * Math.cos(rx);
+      for (let i = 0; i < NL; i++) {
+        const j = i * 3;
+        let x = pos[j], y = pos[j + 1], z = pos[j + 2];
+        const wave = Math.sin(t * 1.6 + tgt[j] * 0.035 + tgt[j + 1] * 0.02) * 4; // a slow ripple across the surface
+        let vx = vel[j] + (tgt[j] - x) * kSpring * gather;
+        let vy = vel[j + 1] + (tgt[j + 1] - y) * kSpring * gather;
+        let vz = vel[j + 2] + (tgt[j + 2] + wave - z) * kSpring * gather;
+        if (over) {
+          const dx = x - lx, dy = y - ly, d2 = dx * dx + dy * dy;
+          if (d2 < R2) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 2.2; vx += dx / d * f; vy += dy / d * f; vz += f * 1.6; }
+        }
+        vx *= damp; vy *= damp; vz *= damp;
+        vel[j] = vx; vel[j + 1] = vy; vel[j + 2] = vz;
+        pos[j] = x + vx; pos[j + 1] = y + vy; pos[j + 2] = z + vz;
+      }
+      rx += (trx + Math.sin(t * 0.5) * 0.06 - rx) * 0.05;
+      ry += (try_ + Math.sin(t * 0.35) * 0.12 - ry) * 0.05;
+    }
+    // Orbit rings
+    RINGS.forEach(ring => {
+      const [ux, uy, uz, vx, vy, vz] = ring.m, a0 = t * ring.sp;
+      for (let j = 0; j < ring.n; j++) {
+        const a = a0 + j / ring.n * Math.PI * 2, c = Math.cos(a) * ring.r, s = Math.sin(a) * ring.r, o = (ring.start + j) * 3;
+        pos[o] = ux * c + vx * s; pos[o + 1] = uy * c + vy * s; pos[o + 2] = uz * c + vz * s;
+      }
+    });
+    gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, pos.subarray(0, (NL + NR) * 3));
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniformMatrix3fv(uRot, false, rotM(rx, ry, 0));
+    gl.drawArrays(gl.POINTS, 0, NL + NR);
+    gl.uniformMatrix3fv(uRot, false, rotM(t * 0.02 + rx * 0.3, t * 0.035 + ry * 0.3, 0));
+    gl.drawArrays(gl.POINTS, NL + NR, ND);
+  };
+
+  // Only animate while the tile is on screen and the tab is visible
+  let visible = true, raf = 0, last = 0;
+  const loop = now => {
+    const dt = Math.min((now - last) / 1000 || 0, 0.05); last = now;
+    render(dt);
+    raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0;
+  };
+  const wake = () => { if (!calm && !raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(tile);
+  document.addEventListener('visibilitychange', wake);
+
+  tile.prepend(canvas);
+  new ResizeObserver(size).observe(tile);
+  size();
+  tile.classList.add('gl');
+  wake();
+})();
 </script>
 </body>
 </html>
