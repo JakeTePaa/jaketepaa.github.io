@@ -104,7 +104,7 @@
   /* ---------- Header ---------- */
   .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 88px; border-bottom: 1px solid var(--line-dark); }
   .brand { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
-  .brand img { height: 26px; width: auto; filter: brightness(0) invert(1); }
+  .brand img { height: 26px; width: auto; filter: var(--mark-on-dark); }
   .brand .word { display: grid; line-height: 1; }
   .brand b { font-size: 1.1rem; font-weight: 500; letter-spacing: -0.01em; }
   .brand small { margin-top: 6px; font-size: .58rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--grey); }
@@ -135,7 +135,7 @@
     background: var(--black); border: 1px solid var(--line-dark);
     animation: rise 600ms var(--ease) backwards;
   }
-  .tile img { position: relative; width: 52%; height: auto; filter: brightness(0) invert(1); }
+  .tile img { position: relative; width: 52%; height: auto; filter: var(--mark-on-dark); }
   .tile::before {
     content: ""; position: absolute; right: -50%; bottom: -50%; width: 100%; aspect-ratio: 1;
     border: 1px solid var(--line-dark); border-radius: 50%; pointer-events: none;
@@ -155,7 +155,7 @@
     transition: background-color var(--dur) var(--ease);
   }
   .card + .card { border-left: 1px solid var(--line-dark); }
-  .card:hover { background: #121212; }
+  .card:hover { background: var(--raise); }
   .card .num { font-size: .72rem; font-weight: 500; letter-spacing: var(--track-label); color: var(--grey); }
   .card p { color: var(--grey); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: auto 0 0; padding: 12px 0 0; }
@@ -185,8 +185,8 @@
   .plate:nth-child(2) .window { background: var(--charcoal); }
   .plate:nth-child(3) .window { background: var(--stone); }
   .plate .window > img:not(.mark) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .plate .window .mark { width: 28%; max-width: 160px; height: auto; filter: brightness(0) invert(1); }
-  .plate:nth-child(3) .window .mark { filter: brightness(0); }
+  .plate .window .mark { width: 28%; max-width: 160px; height: auto; filter: var(--mark-on-dark); }
+  .plate:nth-child(3) .window .mark { filter: var(--mark-on-light); }
   .plate .body { padding: 28px 30px 32px; display: grid; gap: 10px; align-content: start; }
   .plate:first-child .body { flex: 1; align-content: center; padding: 40px clamp(28px, 4vw, 56px); border-left: 1px solid var(--line-light); }
   .plate:first-child h3 { font-size: clamp(1.7rem, 2.8vw, 2.3rem); letter-spacing: var(--track-tight); }
@@ -226,7 +226,7 @@
     border: 1px solid var(--line-dark); border-bottom: 0; border-radius: 999px 999px 0 0; pointer-events: none;
   }
   .portrait > img:not(.mark) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .portrait .mark { position: relative; width: 40%; height: auto; filter: brightness(0) invert(1); }
+  .portrait .mark { position: relative; width: 40%; height: auto; filter: var(--mark-on-dark); }
   .about h2 { margin-bottom: 28px; }
   .about p + p { margin-top: 18px; }
   .about p { max-width: 52ch; font-size: 1.08rem; color: var(--grey); }
@@ -238,7 +238,7 @@
     padding: clamp(48px, 7vw, 96px) clamp(28px, 6vw, 88px);
     position: relative; overflow: hidden; border: 1px solid var(--line-light);
   }
-  .close .panel > img { position: absolute; right: 4%; bottom: 8%; width: min(30%, 260px); opacity: .07; pointer-events: none; filter: brightness(0) !important; }
+  .close .panel > img { position: absolute; right: 4%; bottom: 8%; width: min(30%, 260px); opacity: .07; pointer-events: none; filter: var(--mark-on-light) !important; }
   .close .panel::before {
     content: ""; position: absolute; right: -18%; top: -40%; width: 60%; aspect-ratio: 1;
     border: 1px solid var(--line-light); border-radius: 50%; pointer-events: none;
@@ -297,7 +297,7 @@
   /* Hairline scroll progress bar. */
   .progress {
     position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; pointer-events: none;
-    background: var(--ivory); mix-blend-mode: difference; transform-origin: 0 50%; transform: scaleX(0);
+    background: #F5F1E6; mix-blend-mode: difference; transform-origin: 0 50%; transform: scaleX(0);
   }
 
   /* Scroll reveal: blocks tip up out of the page in 3D. Only with JS. */
@@ -310,7 +310,7 @@
   /* Hero tile: a live 3D particle monogram (WebGL), with the flat logo as fallback. */
   .tile {
     cursor: pointer; max-width: 500px; animation: none;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(245,241,230,.07), transparent 60%), var(--black);
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--glow) / .07), transparent 60%), var(--black);
   }
   .tile canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
   .tile img { transition: transform 500ms var(--ease), opacity 600ms var(--ease); }
@@ -329,7 +329,7 @@
   .bands { position: relative; height: clamp(220px, 24vw, 340px); overflow: hidden; border-top: 1px solid var(--line-dark); display: grid; align-items: center; }
   .band { position: absolute; left: -6%; right: -6%; overflow: hidden; padding: .35em 0; font-size: clamp(1.7rem, 4.2vw, 3.6rem); }
   .band.a { z-index: 1; background: var(--ivory); color: var(--black); transform: rotate(-4deg); }
-  .band.b { background: #161616; color: var(--ivory); border-block: 1px solid var(--line-dark); transform: rotate(4deg); }
+  .band.b { background: var(--raise); color: var(--ivory); border-block: 1px solid var(--line-dark); transform: rotate(4deg); }
   .band-track { display: flex; width: max-content; will-change: transform; }
   .band span { display: inline-flex; align-items: center; gap: .55em; padding-right: .55em; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; }
   .band span::after { content: ""; width: .42em; height: .42em; border: 1px solid; border-radius: 50%; flex: none; }
@@ -341,9 +341,9 @@
   .card {
     position: relative; transform-style: preserve-3d;
     transition: background-color var(--dur) var(--ease), transform 600ms var(--ease);
-    background-image: radial-gradient(360px circle at var(--mx, -999px) var(--my, -999px), rgba(245,241,230,.07), transparent 65%);
+    background-image: radial-gradient(360px circle at var(--mx, -999px) var(--my, -999px), rgb(var(--glow) / .07), transparent 65%);
   }
-  .card.feature { background-image: radial-gradient(360px circle at var(--mx, -999px) var(--my, -999px), rgba(11,11,11,.07), transparent 65%); }
+  .card.feature { background-image: radial-gradient(360px circle at var(--mx, -999px) var(--my, -999px), rgb(var(--shade) / .07), transparent 65%); }
   .card:hover { z-index: 2; }
   .card > * { transition: transform 600ms var(--ease); }
   .card.lift .num { transform: translateZ(30px); }
@@ -359,7 +359,7 @@
   .plate .window .mark { position: relative; z-index: 1; transition: transform 600ms var(--ease); }
   .plate .window::before, .plate .window::after {
     content: ""; position: absolute; left: 50%; top: 50%; width: min(64%, 340px); aspect-ratio: 1; pointer-events: none;
-    border: 1px solid rgba(245,241,230,.14); border-top-color: rgba(245,241,230,.7); border-radius: 50%;
+    border: 1px solid rgb(var(--glow) / .14); border-top-color: rgb(var(--glow) / .7); border-radius: 50%;
     translate: -50% -50%; transform: perspective(700px) rotateX(72deg) rotateZ(0deg);
     animation: orbit-x 9s linear infinite;
   }
@@ -387,7 +387,7 @@
     transition: transform 700ms var(--ease), border-color 400ms var(--ease);
   }
   .portrait::before, .portrait .mark { transition: border-color 400ms var(--ease), transform 700ms var(--ease); }
-  .portrait:hover::before, .portrait:hover .arch { border-color: #474747; }
+  .portrait:hover::before, .portrait:hover .arch { border-color: var(--grey); }
 
   /* Contact panel: tilts toward the pointer; its ring follows. */
   .close .panel { transition: transform 700ms var(--ease); }
@@ -397,7 +397,7 @@
   .cursor {
     position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none;
     width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
-    border: 1px solid var(--ivory); mix-blend-mode: difference; opacity: 0;
+    border: 1px solid #F5F1E6; mix-blend-mode: difference; opacity: 0;
     transition: width 250ms var(--ease), height 250ms var(--ease), margin 250ms var(--ease), opacity 250ms var(--ease);
   }
   .cursor.on { opacity: 1; }
@@ -423,7 +423,7 @@
   .story { position: relative; height: 320vh; padding: 0; border-top: 1px solid var(--line-dark); }
   .story-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
   .story-pin canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .story-fallback { position: absolute; right: 12%; top: 50%; width: min(30vw, 320px); height: auto; translate: 0 -50%; filter: brightness(0) invert(1); }
+  .story-fallback { position: absolute; right: 12%; top: 50%; width: min(30vw, 320px); height: auto; translate: 0 -50%; filter: var(--mark-on-dark); }
   .story.gl .story-fallback { display: none; }
   .story-copy {
     position: absolute; bottom: clamp(48px, 10vh, 110px); height: 12rem; width: min(600px, 84vw); pointer-events: none;
@@ -477,11 +477,11 @@
   /* Form controls shared by Try it and the planner */
   .field { display: grid; gap: 10px; margin-top: 32px; font-size: .72rem; font-weight: 500; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); }
   .field input {
-    height: 54px; padding: 0 16px; border-radius: var(--radius); border: 1px solid var(--line-dark); background: #111; color: var(--ivory);
+    height: 54px; padding: 0 16px; border-radius: var(--radius); border: 1px solid var(--line-dark); background: var(--raise); color: var(--ivory);
     font: 400 1.05rem var(--font); letter-spacing: normal; text-transform: none; transition: border-color var(--dur) var(--ease);
   }
   .field input::placeholder { color: #6b6b6b; }
-  .field input:hover { border-color: #444; }
+  .field input:hover { border-color: var(--grey); }
   .field input:focus-visible { outline: 2px solid var(--ivory); outline-offset: 2px; }
   .chipset { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; border: 0; min-width: 0; }
   .chipset legend { padding: 0; margin-bottom: 12px; font-size: .72rem; font-weight: 500; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); }
@@ -496,9 +496,9 @@
   .chip input:focus-visible + span { outline: 2px solid var(--ivory); outline-offset: 3px; }
   .cap-form .actions { margin-top: 28px; }
   .cap-form button.btn { cursor: pointer; }
-  .err { min-height: 1.5em; margin-top: 10px; font-size: .9rem; color: #E8A196; }
+  .err { min-height: 1.5em; margin-top: 10px; font-size: .9rem; color: var(--err); }
   .cap-out { display: grid; gap: 10px; }
-  .cap-out p { min-height: 3.2em; padding: 14px 18px; border-left: 1px solid var(--ivory); background: #111; font-size: 1.02rem; }
+  .cap-out p { min-height: 3.2em; padding: 14px 18px; border-left: 1px solid var(--ivory); background: var(--raise); font-size: 1.02rem; }
   .note { margin-top: 22px; max-width: 52ch; font-size: .82rem; color: var(--grey); }
 
   /* ---------- Launch planner ---------- */
@@ -528,6 +528,92 @@
   .deck-nav span { font-size: .72rem; font-weight: 500; letter-spacing: var(--track-label); color: var(--grey); }
   .deck-nav button { background: none; border: 0; color: var(--ivory); font: inherit; cursor: pointer; }
 
+  /* ---------- Header toggles: theme and sound ---------- */
+  .top .tools { display: flex; align-items: center; gap: 10px; }
+  .toggle {
+    display: inline-grid; place-items: center; width: 42px; height: 42px; padding: 0; border-radius: var(--radius);
+    background: none; border: 1px solid var(--line-dark); color: var(--ivory); cursor: pointer;
+    transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  }
+  .toggle:hover { border-color: var(--grey); }
+  .toggle:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
+  .toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+  .toggle .on-only { display: none; }
+  .toggle[aria-pressed="true"] .on-only { display: inline; }
+  .toggle[aria-pressed="true"] .off-only { display: none; }
+
+  /* ---------- Process: fly through the three stages in 3D (desktop, motion allowed) ---------- */
+  .tunnel { height: 380vh; padding: 0; }
+  .tunnel-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; perspective: 900px; perspective-origin: 50% 42%; }
+  .tunnel .wrap { position: relative; height: 100%; transform-style: preserve-3d; }
+  .tunnel .section-head { position: absolute; left: var(--gutter); right: var(--gutter); top: clamp(48px, 9vh, 96px); margin: 0; z-index: 2; }
+  .tunnel .steps { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
+  .tunnel .step {
+    position: absolute; left: 50%; top: 56%; width: min(520px, 70vw); margin: 0;
+    background: var(--black); padding: 28px 0 0; will-change: transform, opacity;
+  }
+  .tunnel .step p { max-width: none; }
+  .tunnel-floor {
+    position: absolute; left: -60%; right: -60%; top: 82%; height: 4000px; transform-origin: 50% 0; transform: rotateX(90deg);
+    background-image: linear-gradient(var(--line-dark) 1px, transparent 1px), linear-gradient(90deg, var(--line-dark) 1px, transparent 1px);
+    background-size: 140px 140px; background-position: 50% var(--cam, 0px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 5%, transparent 70%); mask-image: linear-gradient(to bottom, #000 5%, transparent 70%);
+    pointer-events: none;
+  }
+  .tunnel-meter { position: absolute; left: var(--gutter); bottom: clamp(32px, 6vh, 64px); display: flex; gap: 8px; align-items: center; font-size: .72rem; font-weight: 500; letter-spacing: var(--track-label); color: var(--grey); }
+  .tunnel-meter i { display: block; width: 120px; height: 1px; background: var(--line-dark); overflow: hidden; }
+  .tunnel-meter i::after { content: ""; display: block; height: 100%; background: var(--ivory); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+
+  /* ---------- Before and after slider (Work: ad creative testing) ---------- */
+  .plate .window.ba { background: var(--stone); cursor: ew-resize; --split: 50%; }
+  .plate .window.ba::before, .plate .window.ba::after { display: none; }
+  .ba-layer { position: absolute; inset: 0; display: grid; place-items: center; }
+  .ba-layer > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ba-before { background: #CFC9BD; }
+  .ba-after {
+    clip-path: inset(0 0 0 var(--split));
+    background: radial-gradient(60% 55% at 50% 42%, #2a2a2a, #0B0B0B 70%);
+  }
+  .ba-after::before { content: ""; position: absolute; left: 50%; top: 46%; width: 72%; aspect-ratio: 1; translate: -50% -50%; border: 1px solid rgba(245,241,230,.22); border-radius: 50%; }
+  .ba-after::after { content: ""; position: absolute; left: 50%; top: 46%; width: 92%; aspect-ratio: 1; translate: -50% -50%; border: 1px solid rgba(245,241,230,.1); border-top-color: rgba(245,241,230,.6); border-radius: 50%; transform: perspective(600px) rotateX(70deg); }
+  .bottle { position: relative; z-index: 1; width: 15%; aspect-ratio: 1 / 2.3; border-radius: 14% / 7%; translate: 0 6%; }
+  .bottle::before { content: ""; position: absolute; left: 32%; right: 32%; top: -14%; height: 16%; border-radius: 3px 3px 0 0; background: inherit; }
+  .bottle::after { content: "JS"; position: absolute; left: 0; right: 0; top: 46%; text-align: center; font-size: clamp(.7rem, 1.4vw, 1rem); font-weight: 500; letter-spacing: .08em; }
+  .ba-before .bottle { background: #A8A296; filter: saturate(0); }
+  .ba-before .bottle::after { color: #7c776d; }
+  .ba-after .bottle { background: var(--ivory-fixed, #F5F1E6); }
+  .ba-after .bottle::after { color: #0B0B0B; }
+  .ba-after .shine { position: absolute; z-index: 1; left: 50%; top: 82%; width: 30%; height: 6%; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(245,241,230,.25), transparent); }
+  .ba-tag {
+    position: absolute; z-index: 2; top: 14px; padding: 4px 9px; border-radius: var(--radius);
+    font-size: .62rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;
+  }
+  .ba-before .ba-tag { left: 14px; background: #0B0B0B; color: #F5F1E6; }
+  .ba-after .ba-tag { right: 14px; background: #F5F1E6; color: #0B0B0B; }
+  .ba-sample { position: absolute; z-index: 3; left: 14px; bottom: 12px; font-size: .62rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: #F5F1E6; mix-blend-mode: difference; }
+  .ba-handle { position: absolute; z-index: 3; top: 0; bottom: 0; left: var(--split); width: 1px; background: #F5F1E6; pointer-events: none; }
+  .ba-handle::after {
+    content: "\2194"; position: absolute; top: 50%; left: 0; width: 40px; height: 40px; translate: -50% -50%;
+    display: grid; place-items: center; border-radius: 50%; background: #F5F1E6; color: #0B0B0B; font-size: 1rem;
+  }
+  .ba-range { position: absolute; z-index: 4; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  .ba:has(.ba-range:focus-visible) { outline: 2px solid var(--black); outline-offset: 4px; }
+
+  /* ---------- Light theme: the brand flipped to ivory and black ---------- */
+  :root { --raise: #121212; --glow: 245 241 230; --shade: 11 11 11; --mark-on-dark: brightness(0) invert(1); --mark-on-light: brightness(0); --err: #E8A196; }
+  :root[data-theme="light"] {
+    --black: #F5F1E6; --ivory: #0B0B0B; --charcoal: #C9C3B6; --stone: #2E2E2E; --grey: #66625B; --white: #1A1A1A;
+    --line-dark: #DAD6CE; --line-light: #292929; --raise: #ECE7DA; --glow: 11 11 11; --shade: 245 241 230;
+    --mark-on-dark: brightness(0); --mark-on-light: brightness(0) invert(1); --err: #A33A2B;
+    scrollbar-color: #C9C3B6 #F5F1E6;
+  }
+  :root[data-theme="light"] .step::before {
+    text-shadow: 1px 1px 0 #d9d3c7, 2px 2px 0 #dcd6ca, 3px 3px 0 #dfd9cd, 4px 4px 0 #e2dcd0, 5px 5px 0 #e5dfd4, 6px 6px 0 #e8e3d8, 7px 7px 0 #ebe6dc, 8px 8px 0 #eee9e0;
+  }
+  /* The phone mock is a device: it stays dark in both themes. */
+  .phone { --black: #0B0B0B; --ivory: #F5F1E6; --charcoal: #2E2E2E; --stone: #D6D0C5; --grey: #8C8C8C; --line-dark: #292929; }
+  html.theming, html.theming *, html.theming *::before, html.theming *::after { transition: background-color 500ms var(--ease), color 500ms var(--ease), border-color 500ms var(--ease) !important; }
+
   /* ---------- Small screens ---------- */
   @media (max-width: 900px) {
     .top nav { display: none; }
@@ -556,6 +642,11 @@
     .actions .btn { width: 100%; justify-content: center; }
     .top .btn { display: none; }
     .brand small { display: none; }
+    .brand { gap: 10px; }
+    .brand b { white-space: nowrap; font-size: 1rem; }
+    .brand .rule { display: none; }
+    .top { gap: 12px; }
+    .toggle { width: 36px; height: 36px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -563,6 +654,8 @@
   }
 </style>
 <script>
+  /* Apply a saved light theme before first paint so there is no flash. */
+  try { if (localStorage.getItem("jsco-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
   /* Set up the intro before first paint. A safety net removes it if the main script never runs. */
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     var d = document.documentElement, seen = false;
@@ -591,7 +684,15 @@
       <li><a href="guide/">Client guide</a></li>
     </ul>
   </nav>
-  <a href="#contact" class="btn">Email Jake</a>
+  <div class="tools">
+    <button type="button" class="toggle" id="sound-toggle" aria-pressed="false" aria-label="Turn sound on" title="Sound">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on-only" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="off-only" d="M16 10l4 4M20 10l-4 4"/></svg>
+    </button>
+    <button type="button" class="toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to light theme" title="Theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor" stroke="none"/></svg>
+    </button>
+    <a href="#contact" class="btn">Email Jake</a>
+  </div>
 </header>
 
 <main id="main">
@@ -712,7 +813,7 @@
           </div>
         </article>
         <article class="plate">
-          <div class="window"><img class="mark" src="images/logo-mark.png" alt="" width="309" height="181" loading="lazy" style="filter: brightness(0) invert(1)"></div>
+          <div class="window"><img class="mark" src="images/logo-mark.png" alt="" width="309" height="181" loading="lazy" style="filter: var(--mark-on-dark)"></div>
           <div class="body">
             <h3>Social launch playbook</h3>
             <p>A step-by-step plan for launching a new brand on Instagram and TikTok, from the first post through the first months of growth.</p>
@@ -720,7 +821,14 @@
           </div>
         </article>
         <article class="plate">
-          <div class="window"><img class="mark" src="images/logo-mark.png" alt="" width="309" height="181" loading="lazy"></div>
+          <!-- BEFORE / AFTER: swap the sample art for real photos by putting an <img> inside each .ba-layer -->
+          <div class="window ba">
+            <div class="ba-layer ba-before"><div class="bottle"></div><span class="ba-tag">Before</span></div>
+            <div class="ba-layer ba-after"><div class="bottle"></div><span class="shine"></span><span class="ba-tag">After</span></div>
+            <span class="ba-handle" aria-hidden="true"></span>
+            <span class="ba-sample" aria-hidden="true">Sample</span>
+            <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare a plain product shot with a styled version">
+          </div>
           <div class="body">
             <h3>Ad creative testing</h3>
             <p>Using AI to make dozens of ad variations, test them on small budgets, then put the spend behind the winners.</p>
@@ -820,7 +928,7 @@
   <section id="contact" class="close" aria-labelledby="contact-title">
     <div class="wrap">
       <div class="panel">
-        <img src="images/logo-mark.png" alt="" width="309" height="181" style="filter: brightness(0) invert(1)" loading="lazy">
+        <img src="images/logo-mark.png" alt="" width="309" height="181" style="filter: var(--mark-on-dark)" loading="lazy">
         <span class="eyebrow">Contact</span>
         <h2 id="contact-title">Bringing a brand to Australia? Let's talk.</h2>
         <p>Tell me what you sell and when you plan to launch, and we can work out where to start.</p>
@@ -1101,7 +1209,7 @@
         if (s.y < -4) { s.y = innerHeight + 4; s.x = Math.random() * innerWidth; }
       }
       const a = 0.25 + 0.55 * s.z * (0.6 + 0.4 * Math.sin(s.t));
-      ctx.fillStyle = `rgba(245,241,230,${a.toFixed(3)})`;
+      ctx.fillStyle = `rgba(${root.dataset.theme === 'light' ? '11,11,11' : '245,241,230'},${a.toFixed(3)})`;
       ctx.beginPath();
       ctx.arc(s.x + px * s.z * 24, s.y + py * s.z * 24, s.z * 1.6 + 0.3, 0, Math.PI * 2);
       ctx.fill();
@@ -1110,6 +1218,7 @@
   };
   const toggleSpace = () => {
     spaceOn = !spaceOn;
+    dispatchEvent(new Event('jsco:space'));
     root.classList.toggle('space', spaceOn);
     dispatchEvent(new Event('jsco:burst'));
     if (spaceOn) {
@@ -1208,6 +1317,7 @@
     const next = dir => {
       if (busy) return;
       busy = true;
+      dispatchEvent(new Event('jsco:swoosh'));
       const top = cardEls[order[0]];
       top.style.transition = '';
       top.style.transform = `translateX(${dir * 120}%) rotate(${dir * 14}deg)`;
@@ -1361,6 +1471,174 @@
     update(false);
   }
 
+  /* ---------- Theme switch (dark brand default, ivory alternative, remembered) ---------- */
+  const themeBtn = document.getElementById('theme-toggle');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  const applyTheme = (light, animate) => {
+    if (animate && !calm) { root.classList.add('theming'); setTimeout(() => root.classList.remove('theming'), 550); }
+    if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
+    themeBtn.setAttribute('aria-pressed', String(light));
+    themeBtn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    metaTheme.setAttribute('content', light ? '#F5F1E6' : '#0B0B0B');
+    dispatchEvent(new Event('jsco:theme'));
+  };
+  applyTheme(root.dataset.theme === 'light', false);
+  themeBtn.addEventListener('click', () => {
+    const light = root.dataset.theme !== 'light';
+    applyTheme(light, true);
+    try { localStorage.setItem('jsco-theme', light ? 'light' : 'dark'); } catch (e) {}
+    dispatchEvent(new Event('jsco:tap'));
+  });
+
+  /* ---------- Sound: soft synthesized UI sounds, off by default, remembered ---------- */
+  const soundBtn = document.getElementById('sound-toggle');
+  let audio = null, soundOn = false, lastTick = 0;
+  const ensureAudio = () => {
+    if (!audio) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; audio = new AC(); }
+    if (audio.state === 'suspended') audio.resume();
+    return audio;
+  };
+  const tone = (freq, dur, vol, type = 'sine', to) => {
+    const a = ensureAudio(); if (!a) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
+  };
+  const whoosh = (dur = 0.5, vol = 0.05, from = 300, to = 2400) => {
+    const a = ensureAudio(); if (!a) return;
+    const len = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, len, a.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime;
+    src.buffer = b; f.type = 'bandpass'; f.Q.value = 1.2;
+    f.frequency.setValueAtTime(from, t); f.frequency.exponentialRampToValueAtTime(to, t + dur);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur * 0.4); g.gain.linearRampToValueAtTime(0, t + dur);
+    src.connect(f).connect(g).connect(a.destination); src.start(t);
+  };
+  let hum = null;
+  const humOn = on => {
+    const a = audio; if (!a) return;
+    if (on && !hum) {
+      const g = a.createGain(); g.gain.setValueAtTime(0, a.currentTime); g.gain.linearRampToValueAtTime(0.025, a.currentTime + 2);
+      const os = [55, 82.4, 110.2].map(fq => { const o = a.createOscillator(); o.type = 'sine'; o.frequency.value = fq; o.connect(g); o.start(); return o; });
+      g.connect(a.destination); hum = { g, os };
+    } else if (!on && hum) {
+      const h = hum; hum = null;
+      h.g.gain.linearRampToValueAtTime(0, a.currentTime + 1);
+      setTimeout(() => h.os.forEach(o => o.stop()), 1100);
+    }
+  };
+  const sfx = {
+    tick: () => { const n = performance.now(); if (n - lastTick < 70) return; lastTick = n; tone(2200, 0.035, 0.018); },
+    tap: () => { tone(660, 0.09, 0.04, 'sine', 990); },
+    stage: () => { whoosh(0.7, 0.05, 250, 1800); tone(392, 0.5, 0.02, 'sine'); },
+    burst: () => { whoosh(0.45, 0.07, 2600, 200); },
+    swoosh: () => { whoosh(0.3, 0.05, 800, 3000); }
+  };
+  const setSound = on => {
+    soundOn = on;
+    soundBtn.setAttribute('aria-pressed', String(on));
+    soundBtn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+    if (on) { ensureAudio(); tone(523, 0.12, 0.04); setTimeout(() => tone(784, 0.18, 0.04), 90); humOn(spaceOn); }
+    else humOn(false);
+  };
+  // Browsers only allow sound after a click, so a remembered "on" waits for the first interaction
+  let wantSound = false;
+  try { wantSound = localStorage.getItem('jsco-sound') === 'on'; } catch (e) {}
+  soundBtn.setAttribute('aria-pressed', 'false');
+  soundBtn.setAttribute('aria-label', 'Turn sound on');
+  if (wantSound) addEventListener('pointerdown', function first(e) {
+    removeEventListener('pointerdown', first);
+    if (!e.target.closest('#sound-toggle')) setSound(true);
+  });
+  soundBtn.addEventListener('click', () => {
+    setSound(!soundOn);
+    try { localStorage.setItem('jsco-sound', soundOn ? 'on' : 'off'); } catch (e) {}
+  });
+  const hoverable = 'a, button, .chip, .tile, .card, .plate, .portrait, .ba';
+  document.addEventListener('pointerover', e => {
+    if (!soundOn || e.pointerType !== 'mouse') return;
+    const el = e.target.closest(hoverable);
+    if (el && !el.contains(e.relatedTarget)) sfx.tick();
+  });
+  document.addEventListener('click', e => { if (soundOn && e.target.closest('a, button:not(#sound-toggle), .chip, .tile')) sfx.tap(); });
+  document.addEventListener('change', e => { if (soundOn && e.target.matches('.chip input')) sfx.tick(); });
+  addEventListener('jsco:stage', () => { if (soundOn) sfx.stage(); });
+  addEventListener('jsco:burst', () => { if (soundOn) sfx.burst(); });
+  addEventListener('jsco:swoosh', () => { if (soundOn) sfx.swoosh(); });
+  addEventListener('jsco:space', () => { if (soundOn) humOn(spaceOn); });
+  document.addEventListener('visibilitychange', () => { if (audio) document.hidden ? audio.suspend() : soundOn && audio.resume(); });
+
+  /* ---------- Process: fly through the stages in 3D ---------- */
+  const proc = document.getElementById('process');
+  const wide = matchMedia('(min-width: 901px)');
+  if (proc && !calm) {
+    const wrap = proc.querySelector('.wrap'), head = proc.querySelector('.section-head');
+    const pSteps = [...proc.querySelectorAll('.step')];
+    let pin = null, floor = null, meter = null, onT = false;
+    const SPACING = 1300, X = [-0.22, 0.2, -0.16];
+    const place = () => {
+      if (!onT) return;
+      const r = proc.getBoundingClientRect(), total = r.height - innerHeight;
+      const p = clamp(-r.top / total, 0, 1), cam = p * (SPACING * (pSteps.length - 1) + 700);
+      head.style.opacity = clamp(1 - p * 5, 0, 1).toFixed(3);
+      head.style.transform = `translateY(${(-p * 200).toFixed(1)}px)`;
+      pSteps.forEach((s, i) => {
+        const z = -i * SPACING - 250 + cam;
+        const fadeIn = clamp((z + SPACING * 2.2) / (SPACING * 1.4), 0, 1), fadeOut = clamp(1 - (z - 120) / 380, 0, 1);
+        s.style.opacity = (fadeIn * fadeOut).toFixed(3);
+        s.style.transform = `translate(calc(-50% + ${(X[i % 3] * innerWidth).toFixed(0)}px), -50%) translateZ(${z.toFixed(0)}px) rotateY(${(X[i % 3] * -40).toFixed(1)}deg)`;
+        s.style.visibility = fadeIn * fadeOut < 0.01 ? 'hidden' : '';
+      });
+      floor.style.setProperty('--cam', (cam % 140).toFixed(1) + 'px');
+      meter.style.setProperty('--p', p.toFixed(3));
+      meter.querySelector('b').textContent = `0${clamp(Math.round(p * (pSteps.length - 1)) + 1, 1, pSteps.length)} / 0${pSteps.length}`;
+    };
+    const enable = on => {
+      if (on === onT) return;
+      onT = on;
+      if (on) {
+        pin = document.createElement('div'); pin.className = 'tunnel-pin';
+        floor = document.createElement('div'); floor.className = 'tunnel-floor'; floor.setAttribute('aria-hidden', 'true');
+        meter = document.createElement('div'); meter.className = 'tunnel-meter'; meter.setAttribute('aria-hidden', 'true');
+        meter.innerHTML = '<b style="font-weight:500">01 / 03</b><i></i>';
+        proc.classList.add('tunnel');
+        proc.append(pin); pin.append(floor, wrap, meter);
+        pSteps.forEach(s => { s.classList.remove('reveal', 'in'); s.classList.add('drawn'); });
+        head.classList.remove('reveal', 'in');
+        place();
+      } else {
+        proc.classList.remove('tunnel');
+        proc.append(wrap); pin.remove();
+        [head, ...pSteps].forEach(el => { el.style.opacity = ''; el.style.transform = ''; el.style.visibility = ''; });
+      }
+    };
+    addEventListener('scroll', () => requestAnimationFrame(place), { passive: true });
+    addEventListener('resize', place);
+    wide.addEventListener('change', e => enable(e.matches));
+    enable(wide.matches);
+  }
+
+  /* ---------- Before and after slider ---------- */
+  document.querySelectorAll('.ba').forEach(ba => {
+    const range = ba.querySelector('.ba-range');
+    const set = v => ba.style.setProperty('--split', v + '%');
+    range.addEventListener('input', () => set(range.value));
+    set(range.value);
+    // A gentle sweep the first time it scrolls into view, to show it can be dragged
+    if (!calm) new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return;
+      o.disconnect();
+      const t0 = performance.now();
+      (function sweep(now) {
+        const k = Math.min((now - t0) / 1600, 1), v = 50 + Math.sin(k * Math.PI * 2) * 30 * (1 - k);
+        set(v.toFixed(1)); range.value = Math.round(v);
+        if (k < 1) requestAnimationFrame(sweep);
+      })(t0);
+    }, { threshold: 0.6 }).observe(ba);
+  });
+
   /* ---------- A little note in the browser tab when someone switches away ---------- */
   const title = document.title;
   document.addEventListener('visibilitychange', () => {
@@ -1497,12 +1775,13 @@
       }`;
     const fs = `
       precision mediump float;
+      uniform vec3 col;
       varying float a;
       void main() {
         float d = length(gl_PointCoord - 0.5);
         float o = smoothstep(0.5, 0.12, d) * a;
         if (o < 0.01) discard;
-        gl_FragColor = vec4(vec3(0.961, 0.945, 0.902) * o, o);
+        gl_FragColor = vec4(col * o, o);
       }`;
     const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
     const prog = gl.createProgram();
@@ -1519,7 +1798,10 @@
     const posBuf = buf(pos, 'p', 3, gl.DYNAMIC_DRAW);
     buf(look, 's', 2, gl.STATIC_DRAW);
     const U = n => gl.getUniformLocation(prog, n);
-    const uRot = U('rot'), uAspect = U('aspect'), uPx = U('px'), uShift = U('shift'), uZoom = U('zoom');
+    const uRot = U('rot'), uAspect = U('aspect'), uPx = U('px'), uShift = U('shift'), uZoom = U('zoom'), uCol = U('col');
+    const setCol = () => { const lt = document.documentElement.dataset.theme === 'light'; gl.uniform3f(uCol, lt ? .043 : .961, lt ? .043 : .945, lt ? .043 : .902); };
+    setCol();
+    addEventListener('jsco:theme', () => { setCol(); if (calm) render(0); });
     gl.uniform1f(U('cam'), CAM); gl.uniform1f(U('f'), F);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     const rotM = (rx, ry) => {
