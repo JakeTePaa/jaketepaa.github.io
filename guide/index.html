@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Guide | Jake&#8217;s Space &amp; Co.</title>
+<meta name="description" content="How working with Jake&#8217;s Space &amp; Co. works, step by step: AI and social media marketing for brands launching in Australia.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" type="image/png" href="../images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a calm, formal client guide: conclusion first, every step spelled out
+   IDEA   a Swiss-style architectural process sheet: one route, five stations, ruled lines
+   PICTURE the engagement route drawn large: five stations on one hairline, each with what you get
+   COLOUR matte black band, warm ivory reading ground, charcoal and grey for hierarchy (the client's brand)
+   TYPE   Helvetica Neue with Inter fallback, 500 headings, light large numerals
+   LAYOUT laptop: title band over a full-width route, then two-column sections; phone: route turns vertical */
+:root{color-scheme:light;--black:#0B0B0B;--ivory:#F5F1E6;--charcoal:#2E2E2E;--stone:#D6D0C5;--grey:#8C8C8C;--white:#FFFFFF;--ld:#292929;--ll:#DAD6CE;--sub:#5E5A53;--font:"Helvetica Neue","Neue Haas Grotesk Text","Helvetica Now Text",Helvetica,Inter,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--ivory);color:var(--black);font:400 16.5px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--black);color:var(--ivory)}
+a{color:inherit;text-underline-offset:.24em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.022em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.in{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,88px)}
+/* Title band */
+.top{background:var(--black);color:var(--ivory)}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:22px;border-bottom:1px solid var(--ld);font-size:14px;color:var(--grey)}
+.mast b{color:var(--ivory);font-weight:500;font-size:16px}
+.mono{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid var(--ld);border-radius:2px;margin-right:12px;font-weight:600;font-size:13px;letter-spacing:-.02em;color:var(--ivory);vertical-align:middle}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 64px;align-items:end;padding-block:clamp(40px,6vw,72px) 32px}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05}
+.hero p{color:#B9B5AC;font-size:17.5px;max-width:46ch}
+.hero p strong{color:var(--ivory);font-weight:500}
+/* The route */
+.route{position:relative;list-style:none;margin:0;padding:24px 0 clamp(40px,6vw,72px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.route::before{content:"";position:absolute;left:10px;right:10px;top:43px;height:1px;background:var(--ld)}
+.st{position:relative;padding-right:20px}
+.dot{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--grey);background:var(--black);display:grid;place-items:center;font-size:14px;color:var(--ivory)}
+.st:first-child .dot{background:var(--ivory);color:var(--black);border-color:var(--ivory)}
+.st h3{margin-top:22px;font-size:19px;color:var(--ivory)}
+.st .when{display:block;margin-top:4px;font-size:13px;color:var(--grey)}
+.st p{margin-top:12px;font-size:14.5px;line-height:1.5;color:#B9B5AC;max-width:24ch}
+.note{border-top:1px solid var(--ld);padding-block:18px 26px;font-size:13px;color:var(--grey)}
+/* Section headings: statement left, body right */
+.sec{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:24px 72px;border-top:1px solid var(--ll)}
+.sec h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08}
+.sec .lede{margin-top:14px;color:var(--sub);max-width:34ch}
+/* Reasons */
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--black)}
+.why div{padding:24px 24px 26px 0;border-bottom:1px solid var(--ll)}
+.why div:nth-child(odd){border-right:1px solid var(--ll)}
+.why div:nth-child(even){padding-left:24px}
+.why h3{font-size:18px}
+.why p{margin-top:8px;color:var(--sub);font-size:15.5px}
+/* Steps in detail */
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--black)}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 20px;padding:28px 0 30px;border-bottom:1px solid var(--ll)}
+.step .n{font-size:40px;font-weight:300;line-height:1;letter-spacing:-.04em;color:var(--grey)}
+.step h3{font-size:22px}
+.step .when{font-size:13px;color:var(--sub);margin-top:4px}
+.step>div>p{margin-top:12px;max-width:62ch}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.box{background:var(--white);border:1px solid var(--ll);border-radius:2px;padding:16px 18px}
+.box h4{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--charcoal)}
+.box ul{margin:0;padding-left:18px;font-size:15px}
+.box li+li{margin-top:4px}
+.box.you{background:transparent}
+/* Services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ll);border-radius:2px;background:var(--white)}
+.svc div{padding:24px 22px 26px}
+.svc div+div{border-left:1px solid var(--ll)}
+.svc h3{font-size:18px}
+.svc p{margin-top:10px;font-size:15px;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding:0;list-style:none}
+.chips li{font-size:12.5px;padding:4px 9px;border:1px solid var(--ll);border-radius:2px;white-space:nowrap;color:var(--charcoal)}
+.svc .lead{background:var(--black);color:var(--ivory)}
+.svc .lead p{color:#B9B5AC}
+.svc .lead .chips li{border-color:var(--ld);color:var(--ivory)}
+/* AI and you */
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--black)}
+.split div{padding:22px 24px 24px 0}
+.split div+div{padding-left:24px;border-left:1px solid var(--ll)}
+.split h3{font-size:17px}
+.split ul{margin:10px 0 0;padding-left:18px;color:var(--charcoal)}
+.split li+li{margin-top:6px}
+/* Promises */
+.prom{list-style:none;margin:0;padding:0;border-top:1px solid var(--black)}
+.prom li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--ll)}
+.prom svg{width:20px;height:20px;margin-top:3px}
+.prom b{font-weight:500}
+.prom span{display:block;color:var(--sub);font-size:15px;margin-top:2px}
+/* Close */
+.close{background:var(--black);color:var(--ivory)}
+.close .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 64px;align-items:end}
+.close h2{font-size:clamp(32px,4.6vw,48px);line-height:1.05}
+.close p{margin-top:16px;color:#B9B5AC;max-width:44ch}
+.contact{border:1px solid var(--ld);border-radius:2px;padding:22px}
+.contact dt{font-size:13px;color:var(--grey)}
+.contact dd{margin:2px 0 14px;font-size:18px}
+.contact dd:last-child{margin-bottom:0}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;margin-top:6px;border-radius:2px;background:var(--ivory);color:var(--black);border:1px solid var(--ivory);font:500 15px/1 var(--font);text-decoration:none;cursor:pointer;transition:background-color 200ms}
+.btn:hover{background:var(--white)}
+.foot{border-top:1px solid var(--ld);padding-block:20px 28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;font-size:13px;color:var(--grey)}
+@media(max-width:900px){.hero,.sec,.close .grid{grid-template-columns:minmax(0,1fr)}.svc{grid-template-columns:minmax(0,1fr)}.svc div+div{border-left:0;border-top:1px solid var(--ll)}}
+@media(max-width:720px){
+.route{grid-template-columns:minmax(0,1fr);padding-top:8px}
+.route::before{left:19px;right:auto;top:36px;bottom:72px;width:1px;height:auto}
+.st{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 18px;padding:0 0 26px}
+.st .dot{grid-row:span 3}
+.st h3{margin-top:8px}
+.st p{max-width:none}
+.why,.split,.cols{grid-template-columns:minmax(0,1fr)}
+.why div,.why div:nth-child(even){padding:20px 0;border-right:0}
+.split div,.split div+div{padding:20px 0;border-left:0}
+.split div+div{border-top:1px solid var(--ll)}
+.step{grid-template-columns:44px minmax(0,1fr)}
+.step .n{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <div class="mast"><a href="../" style="text-decoration:none" aria-label="Jake&#8217;s Space &amp; Co., home"><span class="mono" aria-hidden="true">JS</span><b>Jake&#8217;s Space &amp; Co.</b></a><span>Client guide · AI and social media marketing in Australia</span></div>
+    <div class="hero">
+      <h1>How we&#8217;ll grow your brand in Australia, step by step</h1>
+      <p>Five clear steps from our first call to a brand that posts consistently, learns from every result and grows on Instagram, TikTok and Facebook. <strong>You approve every step, and you always know what your money is doing.</strong></p>
+    </div>
+    <ol class="route" aria-label="The five steps of working together">
+      <li class="st"><span class="dot">1</span><h3>Discover</h3><span class="when">Week 1</span><p>A first call to understand your brand, products and goals.</p></li>
+      <li class="st"><span class="dot">2</span><h3>Research</h3><span class="when">Weeks 1–2</span><p>Your Australian customers, competitors and the gaps you can own.</p></li>
+      <li class="st"><span class="dot">3</span><h3>Build</h3><span class="when">Weeks 2–4</span><p>AI content workflows, a content calendar and a channel plan.</p></li>
+      <li class="st"><span class="dot">4</span><h3>Launch</h3><span class="when">From week 4</span><p>Content goes live on schedule, and ads are tested on small budgets.</p></li>
+      <li class="st"><span class="dot">5</span><h3>Grow</h3><span class="when">Every month</span><p>We measure, report in plain English and put more behind what works.</p></li>
+    </ol>
+    <p class="note">Timings are a typical guide. We set your actual dates together in step 1.</p>
+  </div>
+</header>
+
+<main>
+  <section class="band">
+    <div class="in sec" style="border-top:0">
+      <div>
+        <h2>Why brands choose Jake&#8217;s Space &amp; Co.</h2>
+        <p class="lede">The speed of AI with the judgement of a person who knows the Australian market.</p>
+      </div>
+      <div class="why">
+        <div><h3>Based in Australia</h3><p>I work here and know how Australians shop, scroll and talk. Your content sounds local from day one, not translated.</p></div>
+        <div><h3>More content, without more staff</h3><p>AI workflows draft captions, ad copy, product images and video scripts, so you post more often for less than hiring a team.</p></div>
+        <div><h3>A human voice on everything</h3><p>AI does the heavy lifting; I set the strategy and check every piece, so it sounds like your brand, not a machine.</p></div>
+        <div><h3>You work with me directly</h3><p>No account managers or juniors. The person who plans your launch is the person who runs it and answers your emails.</p></div>
+        <div><h3>Decisions based on results</h3><p>We test many ad and content variations on small budgets, then put the spend behind the winners instead of guessing.</p></div>
+        <div><h3>Plain-English reporting</h3><p>Every month you get a short report: what we posted, what worked, where the money went and what we change next.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="steps">
+    <div class="in sec">
+      <div>
+        <h2>What happens at each step</h2>
+        <p class="lede">What I do, what you receive and the little I&#8217;ll need from you.</p>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="n">1</span><div>
+          <h3>Discover</h3><p class="when">Week 1 · an introductory call</p>
+          <p>We talk through your brand, your products, who buys them and what success looks like for your Australian launch. I&#8217;ll be honest about what I think will work and what won&#8217;t.</p>
+          <div class="cols"><div class="box"><h4>You receive</h4><ul><li>A short written summary of your goals</li><li>A recommended starting service and scope</li><li>Proposed dates for each step</li></ul></div>
+          <div class="box you"><h4>I&#8217;ll need from you</h4><ul><li>Your brand assets and any brand guidelines</li><li>Access to your current social accounts, if any</li></ul></div></div>
+        </div></li>
+        <li class="step"><span class="n">2</span><div>
+          <h3>Research</h3><p class="when">Weeks 1–2</p>
+          <p>I study your category in Australia: what competitors post, what local audiences respond to, which creators they follow, and where the gaps are that your brand can own.</p>
+          <div class="cols"><div class="box"><h4>You receive</h4><ul><li>An audience profile of your Australian customers</li><li>A competitor and content review</li><li>Positioning and key messages for launch</li><li>A shortlist of local creators to partner with</li></ul></div>
+          <div class="box you"><h4>I&#8217;ll need from you</h4><ul><li>Feedback on the positioning before we build</li></ul></div></div>
+        </div></li>
+        <li class="step"><span class="n">3</span><div>
+          <h3>Build</h3><p class="when">Weeks 2–4</p>
+          <p>I set up the AI workflows trained on your brand voice, then build the content calendar and channel plan, so good content goes out on schedule every week.</p>
+          <div class="cols"><div class="box"><h4>You receive</h4><ul><li>A brand voice guide the AI and I both follow</li><li>Your first month of content, ready for review</li><li>A content calendar and channel plan</li><li>Ad copy and creative variations for testing</li></ul></div>
+          <div class="box you"><h4>I&#8217;ll need from you</h4><ul><li>Approval of the first month of content</li><li>Product photos or samples, if available</li></ul></div></div>
+        </div></li>
+        <li class="step"><span class="n">4</span><div>
+          <h3>Launch</h3><p class="when">From week 4</p>
+          <p>Your content goes live on Instagram, TikTok and Facebook. I post, reply to comments and messages, and start small ad tests to find the hooks that work for Australian buyers.</p>
+          <div class="cols"><div class="box"><h4>You receive</h4><ul><li>Scheduled posting across your channels</li><li>Community replies handled in your voice</li><li>Ad tests running on budgets you approve</li></ul></div>
+          <div class="box you"><h4>I&#8217;ll need from you</h4><ul><li>An agreed monthly ad budget</li><li>A quick yes or no on anything sensitive</li></ul></div></div>
+        </div></li>
+        <li class="step"><span class="n">5</span><div>
+          <h3>Grow</h3><p class="when">Every month</p>
+          <p>We measure what&#8217;s working, put more behind the winners and drop what isn&#8217;t earning its place. Each month starts with a short report and a clear plan for the next.</p>
+          <div class="cols"><div class="box"><h4>You receive</h4><ul><li>A monthly plain-English report</li><li>Next month&#8217;s calendar, ready to approve</li><li>Recommendations on budget and channels</li></ul></div>
+          <div class="box you"><h4>I&#8217;ll need from you</h4><ul><li>A short monthly check-in to review results</li></ul></div></div>
+        </div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in sec">
+      <div>
+        <h2>Three services. Pick one or all three.</h2>
+        <p class="lede">Most brands new to Australia start with launch planning, then hand over the day-to-day content and social.</p>
+      </div>
+      <div class="svc">
+        <div class="lead"><h3>Australian launch planning</h3><p>Who your customers are here, what to say to them, which local creators to partner with and how to run the launch.</p><ul class="chips"><li>Audience research</li><li>Positioning</li><li>Creator partnerships</li></ul></div>
+        <div><h3>AI content production</h3><p>AI workflows that write captions, draft ad copy and make product images in your brand&#8217;s voice.</p><ul class="chips"><li>Content calendars</li><li>Ad copy variants</li><li>Product imagery</li></ul></div>
+        <div><h3>Social media management</h3><p>Planning, posting and replies on Instagram, TikTok and Facebook, with a report each month.</p><ul class="chips"><li>Channel strategy</li><li>Posting and replies</li><li>Monthly reports</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in sec">
+      <div>
+        <h2>How AI and I share the work</h2>
+        <p class="lede">AI makes the work fast and affordable. People make it good.</p>
+      </div>
+      <div class="split">
+        <div><h3>What AI does</h3><ul><li>Drafts captions, ad copy and video scripts</li><li>Creates product images and design variations</li><li>Makes dozens of ad versions to test</li><li>Speeds up research and reporting</li></ul></div>
+        <div><h3>What I do</h3><ul><li>Sets the strategy and the brand voice</li><li>Reviews and edits every piece before it&#8217;s shown to you</li><li>Decides what to test and what to scale</li><li>Talks to you, and to your customers</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in sec">
+      <div>
+        <h2>My commitments to you</h2>
+        <p class="lede">Simple promises you can hold me to from the first week.</p>
+      </div>
+      <ul class="prom">
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><div><b>Nothing goes live without your approval</b><span>You see each month&#8217;s content before it&#8217;s posted.</span></div></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><div><b>Your brand voice, every time</b><span>Every AI draft is checked and edited by me first.</span></div></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><div><b>Spend only what you&#8217;ve agreed</b><span>Ad budgets are set by you, and tests start small.</span></div></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><div><b>A clear report every month</b><span>What happened, what it cost and what we do next, without jargon.</span></div></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><div><b>Honest advice</b><span>If something isn&#8217;t working, you&#8217;ll hear it from me first, with a fix.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in sec">
+      <div>
+        <h2>The benefit of working with me</h2>
+        <p class="lede">Jake&#8217;s Space &amp; Co. keeps a small client list on purpose, so every brand gets real attention.</p>
+      </div>
+      <div class="why">
+        <div><h3>My full attention</h3><p>With a small client list, your launch gets my time and focus, not a slot in a crowded schedule.</p></div>
+        <div><h3>Invested in your results</h3><p>I treat your launch as my own work on show, and I judge it by your results, not by how much we posted.</p></div>
+        <div><h3>Built on modern methods</h3><p>Everything is built around today&#8217;s AI tools and platforms, so your brand moves at the speed social media does.</p></div>
+        <div><h3>Shaped around you</h3><p>The process is flexible. We adjust scope, pace and channels to suit your brand and budget.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="close">
+  <div class="in band">
+    <div class="grid">
+      <div>
+        <h2>Bringing a brand to Australia? Let&#8217;s talk.</h2>
+        <p>Step 1 is a short introductory call. Tell me what you sell and when you plan to launch, and we&#8217;ll work out where to start.</p>
+      </div>
+      <dl class="contact">
+        <dt>Email</dt><dd>hello@jaketepaa.space</dd>
+        <dt>Website</dt><dd><a href="../">jaketepaa.space</a></dd>
+        <dd><button class="btn" id="copy" type="button">Copy email address</button></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="in foot"><span>Jake&#8217;s Space &amp; Co. · JS&amp;Co.</span><span>Creating Space for Growth.</span><span>Based in Australia</span></div>
+</footer>
+
+<script>
+{
+  const b = document.getElementById('copy');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('hello@jaketepaa.space'); b.textContent = 'Copied'; }
+    catch (e) { b.textContent = 'hello@jaketepaa.space'; }
+    setTimeout(() => { b.textContent = 'Copy email address'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
