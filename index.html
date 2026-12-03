@@ -416,6 +416,118 @@
   footer .hint { flex-basis: 100%; font-size: .75rem; color: var(--grey); }
   footer kbd { font: inherit; padding: 1px 6px; border: 1px solid var(--line-dark); border-radius: var(--radius); color: var(--grey); }
 
+  /* Headline letters lift toward the cursor (set by JS). */
+  .hero h1 .ch { display: inline-block; transition: transform 300ms var(--ease), color 300ms var(--ease); }
+
+  /* ---------- Story: scroll-driven 3D (logo, then Australia, then a phone) ---------- */
+  .story { position: relative; height: 320vh; padding: 0; border-top: 1px solid var(--line-dark); }
+  .story-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .story-pin canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .story-fallback { position: absolute; right: 12%; top: 50%; width: min(30vw, 320px); height: auto; translate: 0 -50%; filter: brightness(0) invert(1); }
+  .story.gl .story-fallback { display: none; }
+  .story-copy {
+    position: absolute; bottom: clamp(48px, 10vh, 110px); height: 12rem; width: min(600px, 84vw); pointer-events: none;
+    left: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
+  }
+  .story-line {
+    position: absolute; left: 0; bottom: 0; margin: 0; max-width: 13ch;
+    font-size: clamp(2.2rem, 5vw, 4.4rem); font-weight: 500; line-height: 1.03; letter-spacing: -0.03em;
+    opacity: 0; transform: perspective(900px) translateY(40px) rotateX(-30deg); transform-origin: 50% 100%;
+    transition: opacity 600ms var(--ease), transform 900ms var(--ease);
+  }
+  .story-line.on { opacity: 1; transform: none; }
+  .story-line em { font-style: normal; color: var(--grey); }
+  .story-dots { position: absolute; right: var(--gutter); top: 50%; translate: 0 -50%; display: grid; gap: 12px; }
+  .story-dots i { display: block; width: 1px; height: 44px; background: var(--line-dark); overflow: hidden; }
+  .story-dots i::after { content: ""; display: block; height: 100%; background: var(--ivory); transform-origin: 0 0; transform: scaleY(var(--f, 0)); }
+
+  /* ---------- Try it: caption sampler and 3D phone ---------- */
+  .try { border-top: 1px solid var(--line-dark); }
+  .try-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 7vw, 112px); align-items: center; }
+  .try h2 { margin-bottom: 20px; }
+  .try-lead { color: var(--grey); max-width: 44ch; }
+  .phone-stage { display: grid; place-items: center; min-height: 580px; perspective: 1300px; }
+  .phone {
+    width: 270px; height: 550px; padding: 12px; border-radius: 42px; border: 1px solid #3a3a3a; background: #050505;
+    transform: rotateY(-18deg) rotateX(7deg); transition: transform 800ms var(--ease); animation: bob 7s ease-in-out infinite;
+  }
+  @keyframes bob { 50% { translate: 0 -14px; } }
+  .phone-screen { position: relative; height: 100%; border-radius: 31px; overflow: hidden; background: #0e0e0e; border: 1px solid #1d1d1d; }
+  .phone-screen::before { content: ""; position: absolute; top: 9px; left: 50%; z-index: 2; width: 78px; height: 22px; translate: -50% 0; border-radius: 20px; background: #050505; }
+  .feed { display: grid; gap: 4px; padding: 42px 12px 12px; will-change: transform; transition: opacity 400ms var(--ease); }
+  .post { padding-bottom: 12px; border-bottom: 1px solid #1d1d1d; }
+  .post.new { animation: drop 800ms var(--ease); }
+  @keyframes drop { from { opacity: 0; transform: translateY(-36px) scale(.94); } }
+  .post-head { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: .68rem; font-weight: 500; }
+  .post-head i { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--grey); }
+  .post-head small { margin-left: auto; font-size: .58rem; letter-spacing: .16em; text-transform: uppercase; color: var(--grey); }
+  .post-art { position: relative; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; border-radius: 2px; font-size: 3.6rem; font-weight: 500; letter-spacing: -0.04em; }
+  .post-art::before { content: ""; position: absolute; pointer-events: none; }
+  .post-art.v1 { background: var(--ivory); color: var(--black); }
+  .post-art.v1::before { width: 70%; aspect-ratio: 1; border: 1px solid var(--black); border-radius: 50%; }
+  .post-art.v2 { background: var(--charcoal); color: var(--ivory); }
+  .post-art.v2::before { right: -40%; bottom: -40%; width: 90%; aspect-ratio: 1; border: 1px solid var(--grey); border-radius: 50%; }
+  .post-art.v3 { background: var(--stone); color: var(--black); }
+  .post-art.v3::before { left: 0; right: 0; top: 50%; height: 1px; background: var(--black); opacity: .3; }
+  .post-art.v4 { background: var(--black); color: transparent; -webkit-text-stroke: 1px var(--ivory); border: 1px solid var(--line-dark); }
+  .post-art.v4::before { left: 18%; right: 18%; top: 20%; bottom: -1px; border: 1px solid var(--line-dark); border-bottom: 0; border-radius: 999px 999px 0 0; }
+  .post-art span { position: relative; }
+  .post p { margin-top: 8px; font-size: .7rem; line-height: 1.45; color: var(--stone); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* Form controls shared by Try it and the planner */
+  .field { display: grid; gap: 10px; margin-top: 32px; font-size: .72rem; font-weight: 500; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); }
+  .field input {
+    height: 54px; padding: 0 16px; border-radius: var(--radius); border: 1px solid var(--line-dark); background: #111; color: var(--ivory);
+    font: 400 1.05rem var(--font); letter-spacing: normal; text-transform: none; transition: border-color var(--dur) var(--ease);
+  }
+  .field input::placeholder { color: #6b6b6b; }
+  .field input:hover { border-color: #444; }
+  .field input:focus-visible { outline: 2px solid var(--ivory); outline-offset: 2px; }
+  .chipset { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; border: 0; min-width: 0; }
+  .chipset legend { padding: 0; margin-bottom: 12px; font-size: .72rem; font-weight: 500; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); }
+  .chip { position: relative; }
+  .chip input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .chip span {
+    display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: var(--radius); border: 1px solid var(--line-dark);
+    font-size: .88rem; font-weight: 500; color: var(--ivory); transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+  .chip:hover span { border-color: var(--grey); }
+  .chip input:checked + span { background: var(--ivory); color: var(--black); border-color: var(--ivory); }
+  .chip input:focus-visible + span { outline: 2px solid var(--ivory); outline-offset: 3px; }
+  .cap-form .actions { margin-top: 28px; }
+  .cap-form button.btn { cursor: pointer; }
+  .err { min-height: 1.5em; margin-top: 10px; font-size: .9rem; color: #E8A196; }
+  .cap-out { display: grid; gap: 10px; }
+  .cap-out p { min-height: 3.2em; padding: 14px 18px; border-left: 1px solid var(--ivory); background: #111; font-size: 1.02rem; }
+  .note { margin-top: 22px; max-width: 52ch; font-size: .82rem; color: var(--grey); }
+
+  /* ---------- Launch planner ---------- */
+  .planner { border-top: 1px solid var(--line-dark); }
+  .planner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .planner-form .chipset:first-child { margin-top: 0; }
+  .planner-form .chipset + .chipset { margin-top: 36px; }
+  .planner-out {
+    position: sticky; top: 32px; padding: clamp(28px, 4vw, 48px); border-radius: var(--radius-lg);
+    background: var(--ivory); color: var(--black); border: 1px solid var(--line-light);
+  }
+  .planner-out .eyebrow { color: var(--charcoal); }
+  .planner-out h3 { margin-bottom: 22px; }
+  .plan-steps { list-style: none; margin: 0; padding: 0; }
+  .plan-steps li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line-light); color: var(--charcoal); }
+  .plan-steps b { font-size: .78rem; font-weight: 500; letter-spacing: .12em; color: var(--black); padding-top: 3px; }
+  .plan-steps li.flash { animation: flash 900ms var(--ease); }
+  @keyframes flash { from { background: var(--stone); } }
+  .planner-out .btn { margin-top: 26px; background: var(--black); color: var(--ivory); border-color: var(--black); }
+  .planner-out .btn:hover { background: var(--charcoal); border-color: var(--charcoal); }
+  .planner-out a:focus-visible { outline-color: var(--black); }
+  .planner-out small { display: block; margin-top: 14px; font-size: .8rem; color: var(--charcoal); }
+
+  /* ---------- Services deck (small screens): swipe or tap to flip through ---------- */
+  .deck-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 40px; }
+  .deck-nav[hidden] { display: none; }
+  .deck-nav span { font-size: .72rem; font-weight: 500; letter-spacing: var(--track-label); color: var(--grey); }
+  .deck-nav button { background: none; border: 0; color: var(--ivory); font: inherit; cursor: pointer; }
+
   /* ---------- Small screens ---------- */
   @media (max-width: 900px) {
     .top nav { display: none; }
@@ -423,6 +535,16 @@
     .tile { justify-self: center; max-width: 340px; order: -1; }
     .band.a { transform: rotate(-9deg); }
     .band.b { transform: rotate(9deg); }
+    .try-grid, .planner-grid { grid-template-columns: 1fr; }
+    .phone-stage { min-height: 520px; order: 2; }
+    .planner-out { position: static; }
+    .story-copy { height: 10rem; }
+    .story-dots { display: none; }
+    .cards.deck { border: 0; padding-bottom: 32px; }
+    .cards.deck .card {
+      grid-area: 1 / 1; border: 1px solid var(--line-dark); border-radius: var(--radius-lg); cursor: grab; touch-action: pan-y; user-select: none;
+      transition: transform 450ms var(--ease), opacity 450ms var(--ease), background-color var(--dur) var(--ease);
+    }
     .section-head, .about .wrap, .cards, .steps, .plates { grid-template-columns: 1fr; }
     .card + .card { border-left: 0; border-top: 1px solid var(--line-dark); }
     .plate:first-child { grid-column: auto; flex-direction: column; }
@@ -492,6 +614,19 @@
     <div class="band b"><div class="band-track"><span>Instagram</span><span>TikTok</span><span>Facebook</span><span>Meta Ads</span><span>AI workflows</span><span>Based in Australia</span><span>Instagram</span><span>TikTok</span><span>Facebook</span><span>Meta Ads</span><span>AI workflows</span><span>Based in Australia</span></div></div>
   </div>
 
+  <!-- STORY: scroll-driven 3D. The particle logo becomes Australia, then a phone. -->
+  <section class="story" aria-label="From your brand to your feed">
+    <div class="story-pin">
+      <img class="story-fallback" src="images/logo-mark.png" alt="" width="309" height="181" loading="lazy">
+      <div class="story-copy">
+        <p class="story-line on"><span class="eyebrow">01 · Your brand</span>A brand worth <em>bringing over.</em></p>
+        <p class="story-line"><span class="eyebrow">02 · Your market</span>Launched across <em>Australia.</em></p>
+        <p class="story-line"><span class="eyebrow">03 · Your feed</span>Then posted, every <em>single week.</em></p>
+      </div>
+      <div class="story-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
   <!-- SERVICES -->
   <section id="services" class="services" aria-labelledby="services-title">
     <div class="wrap">
@@ -519,6 +654,33 @@
           <ul class="chips" aria-label="Includes"><li>Audience research</li><li>Positioning</li><li>Creator partnerships</li></ul>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <!-- TRY IT: caption sampler feeding a 3D phone -->
+  <section id="try" class="try" aria-labelledby="try-title">
+    <div class="wrap try-grid">
+      <div class="phone-stage" aria-hidden="true">
+        <div class="phone"><div class="phone-screen"><div class="feed" id="feed"></div></div></div>
+      </div>
+      <div>
+        <span class="eyebrow">Try it</span>
+        <h2 id="try-title">See a product turn into posts</h2>
+        <p class="try-lead">Type a product and pick a tone. Sample captions appear here and drop straight into the feed.</p>
+        <form id="cap-form" class="cap-form" novalidate>
+          <label class="field">Your product<input id="cap-product" type="text" maxlength="40" placeholder="Cold brew coffee" autocomplete="off"></label>
+          <fieldset class="chipset">
+            <legend>Tone</legend>
+            <label class="chip"><input type="radio" name="tone" value="Playful" checked><span>Playful</span></label>
+            <label class="chip"><input type="radio" name="tone" value="Premium"><span>Premium</span></label>
+            <label class="chip"><input type="radio" name="tone" value="Local"><span>Local</span></label>
+          </fieldset>
+          <div class="actions"><button type="submit" class="btn">Write captions</button></div>
+          <p class="err" id="cap-err" role="alert"></p>
+        </form>
+        <div class="cap-out" id="cap-out" aria-live="polite"></div>
+        <p class="note">This preview uses ready-made templates. Real campaigns are written for your brand, your voice and the claims you've approved.</p>
+      </div>
     </div>
   </section>
 
@@ -605,6 +767,51 @@
         <p>I'm an Australian marketer working where AI tools meet social media.</p>
         <p>AI does the heavy lifting on drafts, variations and testing. I keep the strategy and the voice human, and I make sure every post sounds like your brand, not like a machine.</p>
         <p>I want to work with consumer brands, especially ones bringing their products to Australia for the first time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAUNCH PLANNER -->
+  <section id="planner" class="planner" aria-labelledby="planner-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">Launch planner</span><h2 id="planner-title">Sketch your launch in three clicks</h2></div>
+        <p>Answer three quick questions for a starting outline. Send it to me and we'll shape it into a real plan together.</p>
+      </div>
+      <div class="planner-grid">
+        <form id="planner-form" class="planner-form">
+          <fieldset class="chipset">
+            <legend>What do you sell?</legend>
+            <label class="chip"><input type="radio" name="sell" value="Food and drink" checked><span>Food and drink</span></label>
+            <label class="chip"><input type="radio" name="sell" value="Beauty and wellness"><span>Beauty and wellness</span></label>
+            <label class="chip"><input type="radio" name="sell" value="Fashion"><span>Fashion</span></label>
+            <label class="chip"><input type="radio" name="sell" value="Home and living"><span>Home and living</span></label>
+            <label class="chip"><input type="radio" name="sell" value="Tech"><span>Tech</span></label>
+          </fieldset>
+          <fieldset class="chipset">
+            <legend>When are you launching here?</legend>
+            <label class="chip"><input type="radio" name="when" value="In 1 to 3 months" checked><span>In 1 to 3 months</span></label>
+            <label class="chip"><input type="radio" name="when" value="In 3 to 6 months"><span>In 3 to 6 months</span></label>
+            <label class="chip"><input type="radio" name="when" value="Already selling here"><span>Already selling here</span></label>
+          </fieldset>
+          <fieldset class="chipset">
+            <legend>What matters most first?</legend>
+            <label class="chip"><input type="radio" name="goal" value="Getting known" checked><span>Getting known</span></label>
+            <label class="chip"><input type="radio" name="goal" value="Online sales"><span>Online sales</span></label>
+            <label class="chip"><input type="radio" name="goal" value="Getting into stores"><span>Getting into stores</span></label>
+          </fieldset>
+        </form>
+        <div class="planner-out" aria-live="polite">
+          <span class="eyebrow">Your starting outline</span>
+          <h3 id="plan-title">Food and drink, launching soon</h3>
+          <ol class="plan-steps">
+            <li><b>01</b><span id="plan-1"></span></li>
+            <li><b>02</b><span id="plan-2"></span></li>
+            <li><b>03</b><span id="plan-3"></span></li>
+          </ol>
+          <a href="mailto:hello@jaketepaa.space" class="btn" id="plan-send">Email this plan to Jake</a>
+          <small>Opens your email with the plan filled in. Nothing is sent until you press send.</small>
+        </div>
       </div>
     </div>
   </section>
@@ -789,7 +996,9 @@
 
   /* ---------- Pointer-driven 3D (mouse and trackpad only) ---------- */
   const tilt = (el, max, onMove, onLeave) => {
+
     el.addEventListener('pointermove', e => {
+      if (el.closest('.deck')) return;
       const r = el.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
       if (max) el.style.transform = `perspective(1000px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg)`;
@@ -931,6 +1140,227 @@
     if (taps === 5) { taps = 0; toggleSpace(); }
   });
 
+  /* ---------- Story: captions and progress follow the scroll; the 3D engine listens for stage changes ---------- */
+  const story = document.querySelector('.story');
+  if (story) {
+    const lines = [...story.querySelectorAll('.story-line')], dots = [...story.querySelectorAll('.story-dots i')];
+    let stage = 0;
+    const upd = () => {
+      const r = story.getBoundingClientRect(), total = r.height - innerHeight;
+      const p = clamp(-r.top / total, 0, 0.9999), s = Math.floor(p * lines.length);
+      dots.forEach((d, i) => d.style.setProperty('--f', clamp(p * lines.length - i, 0, 1).toFixed(3)));
+      if (s === stage) return;
+      stage = s;
+      lines.forEach((l, i) => l.classList.toggle('on', i === s));
+      window.__jsco_stage = s;
+      dispatchEvent(new CustomEvent('jsco:stage', { detail: s }));
+    };
+    addEventListener('scroll', upd, { passive: true });
+    addEventListener('resize', upd);
+    upd();
+  }
+
+  /* ---------- Magnetic headline: letters lift and brighten near the cursor ---------- */
+  if (fine && !calm) {
+    const heroEl = document.querySelector('.hero');
+    h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+    h1.querySelectorAll('.w').forEach(w => {
+      const txt = w.textContent; w.textContent = '';
+      [...txt].forEach(ch => { const s = document.createElement('span'); s.className = 'ch'; s.setAttribute('aria-hidden', 'true'); s.textContent = ch; w.append(s); });
+    });
+    const chars = [...h1.querySelectorAll('.ch')].map(c => ({ c, em: !!c.closest('em') }));
+    let hraf = 0;
+    heroEl.addEventListener('pointermove', e => {
+      cancelAnimationFrame(hraf);
+      hraf = requestAnimationFrame(() => chars.forEach(({ c, em }) => {
+        const r = c.getBoundingClientRect();
+        const k = Math.max(0, 1 - Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) / 150);
+        c.style.transform = k ? `translateY(${(-k * 12).toFixed(1)}px) scale(${(1 + k * 0.1).toFixed(3)})` : '';
+        if (em) c.style.color = k ? `rgb(${140 + 105 * k | 0},${140 + 101 * k | 0},${140 + 90 * k | 0})` : '';
+      }));
+    });
+    heroEl.addEventListener('pointerleave', () => chars.forEach(({ c }) => { c.style.transform = ''; c.style.color = ''; }));
+  }
+
+  /* ---------- Services deck on small screens: swipe or tap "Next" ---------- */
+  const cardsEl = document.querySelector('.cards');
+  if (cardsEl) {
+    const cardEls = [...cardsEl.children];
+    const nav = document.createElement('div');
+    nav.className = 'deck-nav';
+    nav.innerHTML = '<span aria-live="polite"></span><button type="button" class="link">Next service &#8594;</button>';
+    cardsEl.after(nav);
+    const count = nav.querySelector('span');
+    const mq = matchMedia('(max-width: 900px)');
+    let order = cardEls.map((_, i) => i), busy = false;
+    const layout = () => {
+      const deck = mq.matches;
+      cardsEl.classList.toggle('deck', deck);
+      nav.hidden = !deck;
+      cardEls.forEach((c, i) => {
+        const p = order.indexOf(i);
+        c.inert = deck && p !== 0;
+        c.style.zIndex = deck ? 10 - p : '';
+        c.style.transform = deck && p ? `translateY(${p * 16}px) scale(${1 - p * 0.05})` : '';
+      });
+      count.textContent = `${order[0] + 1} / ${cardEls.length}`;
+    };
+    const next = dir => {
+      if (busy) return;
+      busy = true;
+      const top = cardEls[order[0]];
+      top.style.transition = '';
+      top.style.transform = `translateX(${dir * 120}%) rotate(${dir * 14}deg)`;
+      top.style.opacity = '0';
+      setTimeout(() => {
+        order.push(order.shift());
+        top.style.transition = 'none';
+        layout();
+        void top.offsetWidth;
+        top.style.transition = '';
+        top.style.opacity = '';
+        busy = false;
+      }, calm ? 0 : 380);
+    };
+    nav.querySelector('button').addEventListener('click', () => next(-1));
+    cardEls.forEach((c, i) => {
+      let sx = 0, dx = 0, dragging = false;
+      c.addEventListener('pointerdown', e => {
+        if (!cardsEl.classList.contains('deck') || order[0] !== i) return;
+        dragging = true; sx = e.clientX; dx = 0; c.style.transition = 'none';
+      });
+      c.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        dx = e.clientX - sx;
+        if (Math.abs(dx) > 6) c.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
+      });
+      const end = () => {
+        if (!dragging) return;
+        dragging = false; c.style.transition = '';
+        if (Math.abs(dx) > 80) next(Math.sign(dx)); else layout();
+      };
+      c.addEventListener('pointerup', end);
+      c.addEventListener('pointercancel', end);
+    });
+    mq.addEventListener('change', layout);
+    layout();
+  }
+
+  /* ---------- Try it: caption sampler feeding a 3D phone ---------- */
+  const feed = document.getElementById('feed');
+  if (feed) {
+    const arts = ['v1', 'v2', 'v3', 'v4'];
+    let artN = 0;
+    const makePost = (label, caption, mark, fresh) => {
+      const el = document.createElement('article');
+      el.className = 'post' + (fresh ? ' new' : '');
+      el.innerHTML = `<div class="post-head"><i></i>yourbrand<small></small></div><div class="post-art ${arts[artN++ % 4]}"><span></span></div><p></p>`;
+      el.querySelector('small').textContent = label;
+      el.querySelector('.post-art span').textContent = mark;
+      el.querySelector('p').textContent = caption;
+      return el;
+    };
+    [['Mon', 'Launch teaser: something new is coming to Australia.'], ['Wed', 'Behind the scenes of the very first shipment.'],
+     ['Fri', 'First impressions from a local creator.'], ['Mon', 'Customer question of the week, answered.'],
+     ['Wed', 'Up close: the details that make the difference.'], ['Fri', 'Weekend giveaway. Tag a friend to enter.']]
+      .forEach(([d, c]) => feed.append(makePost(d, c, 'JS', false)));
+
+    // Slow auto-scroll inside the phone, paused while off screen
+    const screen = feed.parentElement;
+    let off = 0, feedOn = false;
+    new IntersectionObserver(([e]) => { feedOn = e.isIntersecting; }).observe(screen);
+    if (!calm) (function scroll() {
+      if (feedOn) {
+        off += 0.35;
+        const max = feed.scrollHeight - screen.clientHeight;
+        if (off > max + 40) { off = 0; feed.style.opacity = '0'; setTimeout(() => { feed.style.opacity = ''; }, 400); }
+        feed.style.transform = `translateY(${-Math.min(off, max)}px)`;
+      }
+      requestAnimationFrame(scroll);
+    })();
+
+    // Phone tilts toward the pointer
+    const stage = document.querySelector('.phone-stage'), phone = stage.querySelector('.phone');
+    if (fine && !calm) {
+      stage.addEventListener('pointermove', e => {
+        const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        phone.style.transform = `rotateY(${(x * 44).toFixed(1)}deg) rotateX(${(-y * 26).toFixed(1)}deg)`;
+      });
+      stage.addEventListener('pointerleave', () => { phone.style.transform = ''; });
+    }
+
+    const TEMPLATES = {
+      Playful: ['New in Australia and already the main character: {p}.', 'Plot twist: your new favourite thing is {p}.', 'Tag someone who needs {p} in their life.'],
+      Premium: ['Considered, crafted and now in Australia. Meet {p}.', 'Less noise. More quality. {p}.', 'The new standard has arrived: {p}.'],
+      Local: ['G’day, Australia. {p} has landed.', 'Made for the arvo, the weekend and everything in between: {p}.', 'Your new local favourite: {p}.']
+    };
+    const form = document.getElementById('cap-form'), input = document.getElementById('cap-product');
+    const err = document.getElementById('cap-err'), out = document.getElementById('cap-out');
+    let typer;
+    input.addEventListener('input', () => { err.textContent = ''; });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const product = input.value.trim().replace(/\s+/g, ' ');
+      if (!product) { err.textContent = 'Type a product first, for example “cold brew coffee”.'; input.focus(); return; }
+      err.textContent = '';
+      const tone = form.querySelector('input[name="tone"]:checked').value;
+      const lines = TEMPLATES[tone].map(t => t.replace('{p}', product));
+      clearTimeout(typer);
+      out.innerHTML = '';
+      const els = lines.map(() => { const p = document.createElement('p'); out.append(p); return p; });
+      const mark = product.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2).toUpperCase() || 'JS';
+      const drop = () => {
+        [...lines].reverse().forEach(l => feed.prepend(makePost('New', l, mark, true)));
+        off = 0; feed.style.transform = '';
+      };
+      if (calm) { els.forEach((p, i) => { p.textContent = lines[i]; }); drop(); return; }
+      let li = 0, ci = 0;
+      (function type() {
+        els[li].textContent = lines[li].slice(0, ++ci);
+        if (ci >= lines[li].length) { li++; ci = 0; }
+        if (li < lines.length) typer = setTimeout(type, 16); else drop();
+      })();
+    });
+  }
+
+  /* ---------- Launch planner ---------- */
+  const planForm = document.getElementById('planner-form');
+  if (planForm) {
+    const val = n => planForm.querySelector(`input[name="${n}"]:checked`).value;
+    const CHANNELS = {
+      'Food and drink': 'Instagram Reels and TikTok, with local food creators',
+      'Beauty and wellness': 'Instagram and TikTok, with tutorial-style creator content',
+      'Fashion': 'Instagram and TikTok, with styling and try-on content',
+      'Home and living': 'Instagram, with styled at-home photo and video content',
+      'Tech': 'short demo videos on Instagram and TikTok, plus Meta ads'
+    };
+    const FIRST = {
+      'In 1 to 3 months': 'Fast-track research in the first two weeks: your Australian buyers, competitors and positioning.',
+      'In 3 to 6 months': 'Full research phase: audience, competitors, positioning and a shortlist of local creators.',
+      'Already selling here': 'Audit what is running now and find the quick wins in your Australian channels.'
+    };
+    const LAST = {
+      'Getting known': 'Launch with creator partnerships and a steady posting rhythm to build reach.',
+      'Online sales': 'Test AI-made ad variations on small budgets, then put the spend behind the winners.',
+      'Getting into stores': 'Build a social presence and content library that strengthens your pitch to Australian stockists.'
+    };
+    const ids = ['plan-1', 'plan-2', 'plan-3'].map(id => document.getElementById(id));
+    const title = document.getElementById('plan-title'), send = document.getElementById('plan-send');
+    const update = flash => {
+      const sell = val('sell'), when = val('when'), goal = val('goal');
+      const steps = [FIRST[when], `Set up AI content workflows and a content calendar for ${CHANNELS[sell]}.`, LAST[goal]];
+      title.textContent = `${sell}, ${when === 'Already selling here' ? 'already in Australia' : 'launching ' + when.toLowerCase()}`;
+      steps.forEach((s, i) => {
+        ids[i].textContent = s;
+        if (flash && !calm) { const li = ids[i].parentElement; li.classList.remove('flash'); void li.offsetWidth; li.classList.add('flash'); }
+      });
+      const body = `Hi Jake,\n\nI used the launch planner on your site.\n\nWhat we sell: ${sell}\nTiming: ${when}\nFirst priority: ${goal}\n\nStarting outline:\n1. ${steps[0]}\n2. ${steps[1]}\n3. ${steps[2]}\n\nA bit about us:\n`;
+      send.href = `mailto:hello@jaketepaa.space?subject=${encodeURIComponent('Launch plan: ' + sell)}&body=${encodeURIComponent(body)}`;
+    };
+    planForm.addEventListener('change', () => update(true));
+    update(false);
+  }
+
   /* ---------- A little note in the browser tab when someone switches away ---------- */
   const title = document.title;
   document.addEventListener('visibilitychange', () => {
@@ -939,219 +1369,291 @@
 })();
 </script>
 
-<!-- 3D particle monogram: plain WebGL, no libraries. If WebGL is unavailable the flat logo stays. -->
+<!-- 3D particle engine: plain WebGL, no libraries. Drives the hero logo and the scroll story.
+     If WebGL is unavailable, the flat logo images stay in place. -->
 <script>
 (() => {
-  const tile = document.querySelector('.tile');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = innerWidth < 700;
-  const canvas = document.createElement('canvas');
-  const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
-  if (!gl) return;
+  if (!document.createElement('canvas').getContext('webgl')) return;
+  const rnd = (a, b) => a + Math.random() * (b - a);
 
-  /* The JS monogram as a 155 x 91 bitmask (1 bit per cell), traced from images/logo-mark.png */
+  /* ---------- Shapes (each is a list of N target points) ---------- */
+  // The JS monogram as a 155 x 91 bitmask (1 bit per cell), traced from images/logo-mark.png.
+  // If the logo ever changes, this needs regenerating.
   const MASK = '155,91,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P////////8fAAAAAAAAAAAAAOD/////////fwAAAAAAAAAAAACA//////////8DAAAAAAAAAAAAAP//////////DwAAAAAAAAAAAAD8/////////z8AAAAAAAAAAAAA8P//////////AQAAAAAAAAAAAMD//////////wcAAAAAAAAAAAAA/v////////8fAAAAAAAAAAAAAPj/////////fwAAAAAAAAAAAADA//////////8DAAAAAAAAAAAAAP//////////DwAAAAAAAAAAAAD4/////////z8AAAAAAAAAAAAAwP//////////AQAAAAAAAAAAAAD//////////wcAAAAAAAAAAAAA+P////////8fAAAAAAAAAAAAAMD/////////fwAAAAAAAAAAAAAA//////////8DAAAAAAAAAAAAAPj/////////DwAAAAAAAAAAAADA/////////z8AAAAAAAAAAAAAAP7/////////AQAAAAAAAAAAAAD4/////////wcAAAAAAAAAAP7/PwAAAAAAAAAAAAAAAAAAAAD4//8BAAAAAAAAAAAAAAAAAAAAwP//BwAAAAAAAAAAAAAAAAAAAAD//z8AAAAAAAAAAAAAAAAAAAAA+P//AQAAAAAAAAAAAAAAAAAAAMD//wcAAAAAAAAAAAAAAAAAAAAA//8/AAAAAAAAAAAAAAAAAAAAAPj//wAAAAAAAAAAAAAAAAAAAADA//8HAAAAAAAAAAAAAAAAAAAAAP//PwAAAAAAAAAAAAAAAAAAAAD4//8AAAAAAAAAAAAAAAAAAAAAwP//BwAAAAAAAAAAAAAAAAAAAAD//z8AAAAAAAAAAAAAAAAAAAAA+P//AfD//////wAAAAAAAAAAAMD//weA//////8/AAAAAAAAAAAA//8/APz//////wcAAAAAAAAAAPj//wHA////////AAAAAAAAAADA//8HAP7//////w8AAAAAAAAAAP//PwDw////////AAAAAAAAAAD4//8AAP///////x8AAAAAAAAAwP//BwD4////////AQAAAAAAAAD//z8AgP///////w8AAAAAAAAA+P//AQD8////////AAAAAAAAAMD//wcAwP///////w8AAAAAAAAA//8/AAD8//////9/AAAAAAAAAPj//wEA4P///////wcAAAAAAADA//8HAAD+//////8/AAAAAAAAAP//PwAA4P///////wEAAAAAAAD4//8BAAD+//////8fAAAAAAAAwP//BwAAwP///////wAAAAAAAAD//z8AAAD8//////8HAAAAAAAA+P//AQAAgP//////PwAAAAAAAMD//wcAAADw//////8BAAAAAAAA//8/AAAAAPz/////DwAAAAAAAPj//wEAAAAAAPz//38AAAAAAADA//8HAAAAAAAA/v//AwAAAAAAAP7/PwAAAAAAAOD//x8AAAAAAAD4//8BAAAAAAAA/P//AAAAAAAAwP//BwAAAAAAAMD//wMAAAAAAAD//z8AAAAAAAAA/v8fAAAAAAAA+P//AQAAAAAAAOD//wAAAAAAAOD//wcAAAAAAAAA//8HAAAAAAAA//8/AAAAAAAAAPD/HwAAAAAAAPz//wEAAAAAAACA//8AAAAAAADw//8HAAAAAAAAAPz/AwAAAAAA4P//PwAAAAAAAADg/x8AAAAAAOD///8AAAAAAAAAAP9/AACA////////B8D//////////wMAAP7//////x8A//////////8PAAD4////////APj/////////fwAAwP///////wPg//////////8BAAD+//////8fAP//////////BwAA+P//////fwD8/////////z8AAMD///////8B4P//////////AAAA/v//////BwD//////////wMAAPj//////z8A/P////////8PAADA////////AOD/////////PwAAAP7//////wOA//////////8AAADw//////8PAPz/////////AwAAwP//////PwDg/////////w8AAAD+//////8AgP////////8/AAAA8P//////AQD8/////////wAAAMD//////wcA8P////////8BAAAA/v////8fAID/////////BwAAAPD/////PwAA/P///////w8AAADA/////38AAPD///////8fAAAAAP7///9/AACA////////HwAAAADw////fwAAAP7//////x8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
   const [MW, MH, b64] = MASK.split(',');
   const W = +MW, H = +MH, bits = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
   const on = (x, y) => (bits[(y * W + x) >> 3] >> ((y * W + x) & 7)) & 1;
-
-  const CELL = 1.5, rnd = (a, b) => a + Math.random() * (b - a);
-  const keep = small ? 0.38 : 0.6, layers = 2;
-  const logo = [];
+  const cells = [], edges = [];
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     if (!on(x, y)) continue;
-    // Edge cells are always kept so the letterforms stay crisp
-    const edge = !(x && y && x < W - 1 && y < H - 1 && on(x - 1, y) && on(x + 1, y) && on(x, y - 1) && on(x, y + 1));
-    if (!edge && Math.random() > keep) continue;
-    for (let l = 0; l < layers; l++) logo.push([(x - W / 2 + rnd(-.4, .4)) * CELL, -(y - H / 2 + rnd(-.4, .4)) * CELL, rnd(-11, 11), edge]);
+    cells.push(x, y);
+    if (!(x && y && x < W - 1 && y < H - 1 && on(x - 1, y) && on(x + 1, y) && on(x, y - 1) && on(x, y + 1))) edges.push(x, y);
   }
-  const NL = logo.length;
-  const RINGS = [
-    { r: 168, n: small ? 150 : 240, rx: 1.15, ry: 0.25, sp: 0.18 },
-    { r: 192, n: small ? 170 : 280, rx: 0.35, ry: 1.2, sp: -0.13 },
-    { r: 214, n: small ? 190 : 300, rx: 1.45, ry: -0.6, sp: 0.09 }
-  ];
-  const NR = RINGS.reduce((s, r) => s + r.n, 0);
-  const ND = small ? 160 : 320;
-  const N = NL + NR + ND;
-
-  // Per-point data: position (xyz) and look (size, alpha)
-  const pos = new Float32Array(N * 3), look = new Float32Array(N * 2);
-  const vel = new Float32Array(NL * 3), tgt = new Float32Array(NL * 3);
-  for (let i = 0; i < NL; i++) {
-    const [x, y, z, edge] = logo[i];
-    tgt.set([x, y, z], i * 3);
-    // Start scattered far out in "space"; they fly in to form the logo
-    const t = Math.random() * Math.PI * 2, u = rnd(-1, 1), R = rnd(380, 900), s = Math.sqrt(1 - u * u);
-    pos.set(calm ? [x, y, z] : [R * s * Math.cos(t), R * s * Math.sin(t), R * u], i * 3);
-    look.set([edge ? 2.5 : rnd(1.6, 2.4), edge ? 1 : rnd(.55, .9)], i * 2);
-  }
-  let k = NL;
-  RINGS.forEach(ring => {
-    const cx = Math.cos(ring.rx), sx = Math.sin(ring.rx), cy = Math.cos(ring.ry), sy = Math.sin(ring.ry);
-    ring.m = [cy, 0, -sy, sx * sy, cx, sx * cy]; // plane basis vectors (u, v)
-    ring.start = k;
-    for (let j = 0; j < ring.n; j++, k++) {
-      const f = j / ring.n, comet = Math.pow(f, 6); // a bright "comet" segment travels round each orbit
-      look.set([1.3 + comet * 2.4, 0.16 + comet * 0.84], k * 2);
+  const pick = a => { const i = (Math.random() * a.length / 2 | 0) * 2; return [a[i], a[i + 1]]; };
+  const rotate = (o, ax, ay) => {
+    const ca = Math.cos(ax), sa = Math.sin(ax), cb = Math.cos(ay), sb = Math.sin(ay);
+    for (let i = 0; i < o.length; i += 3) {
+      const x = o[i], y = o[i + 1], z = o[i + 2], y1 = y * ca - z * sa, z1 = y * sa + z * ca;
+      o[i] = x * cb + z1 * sb; o[i + 1] = y1; o[i + 2] = -x * sb + z1 * cb;
     }
-  });
-  for (let j = 0; j < ND; j++, k++) {
-    const t = Math.random() * Math.PI * 2, u = rnd(-1, 1), R = rnd(260, 720), s = Math.sqrt(1 - u * u);
-    pos.set([R * s * Math.cos(t), R * s * Math.sin(t), R * u], k * 3);
-    look.set([rnd(.8, 1.8), rnd(.12, .4)], k * 2);
-  }
-
-  /* Shaders: round, soft-edged points that dim with distance */
-  const vs = `
-    attribute vec3 p; attribute vec2 s;
-    uniform mat3 rot; uniform float cam, f, aspect, px;
-    varying float a;
-    void main() {
-      vec3 q = rot * p;
-      float w = cam - q.z;
-      gl_Position = vec4(q.x * f / aspect, q.y * f, 0.0, w);
-      gl_PointSize = s.x * px * cam / w;
-      a = s.y * clamp(1.5 - w / cam * 0.75, 0.15, 1.0);
-    }`;
-  const fs = `
-    precision mediump float;
-    varying float a;
-    void main() {
-      float d = length(gl_PointCoord - 0.5);
-      float o = smoothstep(0.5, 0.12, d) * a;
-      if (o < 0.01) discard;
-      gl_FragColor = vec4(vec3(0.961, 0.945, 0.902) * o, o);
-    }`;
-  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
-  const prog = gl.createProgram();
-  gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
-  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-  gl.useProgram(prog);
-  const buf = (data, name, size, usage) => {
-    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, usage);
-    const loc = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
-    return b;
+    return o;
   };
-  const posBuf = buf(pos, 'p', 3, gl.DYNAMIC_DRAW);
-  buf(look, 's', 2, gl.STATIC_DRAW);
-  const U = n => gl.getUniformLocation(prog, n);
-  const uRot = U('rot'), uCam = U('cam'), uF = U('f'), uAspect = U('aspect'), uPx = U('px');
-  const CAM = 620, F = 1 / Math.tan(17 * Math.PI / 180);
-  gl.uniform1f(uCam, CAM); gl.uniform1f(uF, F);
-  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-
-  const rotM = (rx, ry, rz) => {
-    const a = Math.cos(rx), b = Math.sin(rx), c = Math.cos(ry), d = Math.sin(ry), e = Math.cos(rz), g = Math.sin(rz);
-    // R = Rz * Ry * Rx, column-major
-    return new Float32Array([
-      e * c, g * c, -d,
-      e * d * b - g * a, g * d * b + e * a, c * b,
-      e * d * a + g * b, g * d * a - e * b, c * a
-    ]);
+  const logoShape = N => {
+    const o = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      const [x, y] = pick(Math.random() < 0.32 ? edges : cells);
+      o[i * 3] = (x - W / 2 + rnd(-.5, .5)) * 1.5; o[i * 3 + 1] = -(y - H / 2 + rnd(-.5, .5)) * 1.5; o[i * 3 + 2] = rnd(-11, 11);
+    }
+    return o;
+  };
+  // Australia (mainland and Tasmania), with columns rising from the capital cities
+  const AU = [[113.5,-22],[114.2,-26.5],[115,-34],[117.9,-35.1],[123.5,-33.9],[129,-31.6],[131.2,-31.5],[134.2,-32.6],[135.9,-34.8],[137.8,-33],[138,-35.6],[140.6,-38],[143.5,-38.8],[146.3,-39.1],[149.9,-37.5],[150.8,-34.5],[153.1,-30.5],[153.6,-28.2],[153,-25.3],[150.8,-22.6],[149.2,-21],[146.2,-19],[145.4,-16],[143.5,-14],[142.5,-10.7],[141.6,-13],[141.5,-17],[140.8,-17.5],[139.3,-17.3],[137.8,-16],[135.8,-15],[136.8,-12.2],[135,-12.1],[132.6,-11.5],[131,-12.2],[129.8,-14.9],[128.1,-15],[126.1,-14],[124.4,-16.3],[122.2,-17.9],[121.1,-19.5],[118.8,-20.3],[116.7,-20.6],[114.6,-21.8]];
+  const TAS = [[144.6,-40.7],[148.3,-40.9],[148.3,-42.2],[147,-43.6],[145.9,-43.4],[145.2,-42.2]];
+  const CITIES = [[151.2,-33.9],[145,-37.8],[153,-27.5],[115.9,-31.95],[138.6,-34.9],[147.3,-42.9],[130.8,-12.5],[149.1,-35.3]];
+  const inPoly = (x, y, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[i], [e, d] = P[j]; if ((b > y) !== (d > y) && x < (e - a) * (y - b) / (d - b) + a) c = !c; } return c; };
+  const ausShape = N => {
+    const o = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      let lo, la, z = rnd(-1.5, 1.5);
+      if (i < N * 0.1) { [lo, la] = CITIES[i % CITIES.length]; lo += rnd(-.3, .3); la += rnd(-.3, .3); z = Math.pow(Math.random(), 1.6) * 55; }
+      else do { lo = rnd(113, 154); la = rnd(-43.8, -10.5); } while (!inPoly(lo, la, AU) && !inPoly(lo, la, TAS));
+      o.set([(lo - 133.5) * 7.4, (la + 26.5) * 8.2, z], i * 3);
+    }
+    return rotate(o, -0.6, 0);
+  };
+  // A phone: rounded frame plus a grid of post tiles on screen
+  const onRoundRect = (w, h, r) => {
+    const s = [w - 2 * r, Math.PI * r / 2, h - 2 * r, Math.PI * r / 2, w - 2 * r, Math.PI * r / 2, h - 2 * r, Math.PI * r / 2];
+    let u = Math.random() * s.reduce((a, b) => a + b), k = 0;
+    while (k < 7 && u > s[k]) { u -= s[k]; k++; }
+    const hw = w / 2, hh = h / 2, arc = (cx, cy, a) => [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+    switch (k) {
+      case 0: return [-hw + r + u, hh];
+      case 1: return arc(hw - r, hh - r, Math.PI / 2 - u / r);
+      case 2: return [hw, hh - r - u];
+      case 3: return arc(hw - r, -hh + r, -u / r);
+      case 4: return [hw - r - u, -hh];
+      case 5: return arc(-hw + r, -hh + r, -Math.PI / 2 - u / r);
+      case 6: return [-hw, -hh + r + u];
+      default: return arc(-hw + r, hh - r, Math.PI - u / r);
+    }
+  };
+  const phoneShape = N => {
+    const o = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      let x, y, z;
+      if (i < N * 0.4) { [x, y] = onRoundRect(150, 300, 26); z = rnd(-8, 8); }
+      else { const col = Math.random() * 3 | 0, row = Math.random() * 6 | 0; x = -63 + col * 43.5 + rnd(0, 35); y = 114 - row * 40 - rnd(0, 32); z = rnd(-1, 1); }
+      o.set([x, y, z], i * 3);
+    }
+    return rotate(o, -0.08, 0.5);
   };
 
-  let dpr = 1, aspect = 1;
-  const size = () => {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    const w = tile.clientWidth, h = tile.clientHeight;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    aspect = w / h;
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.uniform1f(uAspect, aspect);
-    gl.uniform1f(uPx, dpr * (w / 440));
-    if (calm) render(0);
-  };
-
-  /* Interaction state */
-  let rx = 0, ry = 0, trx = 0, try_ = 0;            // group rotation (current / target)
-  let mx = 9999, my = 9999, over = false;            // pointer on the logo plane
-  let gather = calm ? 1 : 0, started = calm;         // how strongly points are pulled home
-  addEventListener('pointermove', e => {
-    const r = tile.getBoundingClientRect();
-    const nx = (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2), ny = (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2);
-    try_ = Math.max(-1, Math.min(1, nx)) * 0.75;
-    trx = Math.max(-1, Math.min(1, ny)) * 0.5;
-    over = e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
-    const half = CAM / F;
-    mx = ((e.clientX - r.left) / r.width * 2 - 1) * half * aspect;
-    my = -((e.clientY - r.top) / r.height * 2 - 1) * half;
-  }, { passive: true });
-  tile.addEventListener('pointerleave', () => { over = false; });
-  const burst = () => {
-    if (calm) return;
+  /* ---------- Engine ---------- */
+  const engine = (host, opt) => {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
+    if (!gl) return null;
+    const shapes = opt.shapes, NL = shapes[0].length / 3, CAM = opt.cam || 620, F = 1 / Math.tan(17 * Math.PI / 180);
+    const RINGS = opt.rings ? [
+      { r: 168, n: small ? 150 : 240, rx: 1.15, ry: 0.25, sp: 0.18 },
+      { r: 192, n: small ? 170 : 280, rx: 0.35, ry: 1.2, sp: -0.13 },
+      { r: 214, n: small ? 190 : 300, rx: 1.45, ry: -0.6, sp: 0.09 }
+    ] : [];
+    const NR = RINGS.reduce((s, r) => s + r.n, 0), ND = opt.dust, N = NL + NR + ND;
+    const pos = new Float32Array(N * 3), look = new Float32Array(N * 2), vel = new Float32Array(NL * 3);
+    let tgt = shapes[0];
     for (let i = 0; i < NL; i++) {
-      const j = i * 3, x = pos[j], y = pos[j + 1], z = pos[j + 2], d = Math.hypot(x, y, z) || 1, f = rnd(16, 36);
-      vel[j] += x / d * f; vel[j + 1] += y / d * f; vel[j + 2] += z / d * f + rnd(-6, 6);
+      // Start scattered far out in "space"; they fly in to form the shape
+      const t = Math.random() * Math.PI * 2, u = rnd(-1, 1), R = rnd(380, 900), s = Math.sqrt(1 - u * u);
+      if (calm) pos.set(tgt.subarray(i * 3, i * 3 + 3), i * 3); else pos.set([R * s * Math.cos(t), R * s * Math.sin(t), R * u], i * 3);
+      look.set([rnd(1.5, 2.5), rnd(.5, 1)], i * 2);
     }
-  };
-  addEventListener('jsco:burst', burst);
-  const begin = () => { started = true; };
-  if (window.__jsco_intro) begin(); else addEventListener('jsco:intro', begin, { once: true });
-
-  /* Physics + draw */
-  let t = 0;
-  const render = dt => {
-    t += dt;
-    if (!calm) {
-      if (started) gather = Math.min(1, gather + dt * 0.45);
-      const kSpring = 0.012 + gather * 0.03, damp = 0.86, R = 52, R2 = R * R;
-      // undo the group rotation (approximately) so the pointer lines up with the points
-      const lx = mx * Math.cos(ry) , ly = my * Math.cos(rx);
-      for (let i = 0; i < NL; i++) {
-        const j = i * 3;
-        let x = pos[j], y = pos[j + 1], z = pos[j + 2];
-        const wave = Math.sin(t * 1.6 + tgt[j] * 0.035 + tgt[j + 1] * 0.02) * 4; // a slow ripple across the surface
-        let vx = vel[j] + (tgt[j] - x) * kSpring * gather;
-        let vy = vel[j + 1] + (tgt[j + 1] - y) * kSpring * gather;
-        let vz = vel[j + 2] + (tgt[j + 2] + wave - z) * kSpring * gather;
-        if (over) {
-          const dx = x - lx, dy = y - ly, d2 = dx * dx + dy * dy;
-          if (d2 < R2) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 2.2; vx += dx / d * f; vy += dy / d * f; vz += f * 1.6; }
-        }
-        vx *= damp; vy *= damp; vz *= damp;
-        vel[j] = vx; vel[j + 1] = vy; vel[j + 2] = vz;
-        pos[j] = x + vx; pos[j + 1] = y + vy; pos[j + 2] = z + vz;
-      }
-      rx += (trx + Math.sin(t * 0.5) * 0.06 - rx) * 0.05;
-      ry += (try_ + Math.sin(t * 0.35) * 0.12 - ry) * 0.05;
-    }
-    // Orbit rings
+    let k = NL;
     RINGS.forEach(ring => {
-      const [ux, uy, uz, vx, vy, vz] = ring.m, a0 = t * ring.sp;
-      for (let j = 0; j < ring.n; j++) {
-        const a = a0 + j / ring.n * Math.PI * 2, c = Math.cos(a) * ring.r, s = Math.sin(a) * ring.r, o = (ring.start + j) * 3;
-        pos[o] = ux * c + vx * s; pos[o + 1] = uy * c + vy * s; pos[o + 2] = uz * c + vz * s;
-      }
+      const cx = Math.cos(ring.rx), sx = Math.sin(ring.rx), cy = Math.cos(ring.ry), sy = Math.sin(ring.ry);
+      ring.m = [cy, 0, -sy, sx * sy, cx, sx * cy];
+      ring.start = k;
+      for (let j = 0; j < ring.n; j++, k++) { const c = Math.pow(j / ring.n, 6); look.set([1.3 + c * 2.4, 0.16 + c * 0.84], k * 2); }
     });
-    gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
-    gl.bufferSubData(gl.ARRAY_BUFFER, 0, pos.subarray(0, (NL + NR) * 3));
-    gl.clearColor(0, 0, 0, 0);
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniformMatrix3fv(uRot, false, rotM(rx, ry, 0));
-    gl.drawArrays(gl.POINTS, 0, NL + NR);
-    gl.uniformMatrix3fv(uRot, false, rotM(t * 0.02 + rx * 0.3, t * 0.035 + ry * 0.3, 0));
-    gl.drawArrays(gl.POINTS, NL + NR, ND);
+    for (let j = 0; j < ND; j++, k++) {
+      const t = Math.random() * Math.PI * 2, u = rnd(-1, 1), R = rnd(260, 760), s = Math.sqrt(1 - u * u);
+      pos.set([R * s * Math.cos(t), R * s * Math.sin(t), R * u], k * 3);
+      look.set([rnd(.8, 1.8), rnd(.12, .4)], k * 2);
+    }
+
+    const vs = `
+      attribute vec3 p; attribute vec2 s;
+      uniform mat3 rot; uniform float cam, f, aspect, px, zoom; uniform vec2 shift;
+      varying float a;
+      void main() {
+        vec3 q = rot * p;
+        float w = cam - q.z;
+        gl_Position = vec4(q.x * f / aspect * zoom + shift.x * w, q.y * f * zoom + shift.y * w, 0.0, w);
+        gl_PointSize = s.x * px * zoom * cam / w;
+        a = s.y * clamp(1.5 - w / cam * 0.75, 0.15, 1.0);
+      }`;
+    const fs = `
+      precision mediump float;
+      varying float a;
+      void main() {
+        float d = length(gl_PointCoord - 0.5);
+        float o = smoothstep(0.5, 0.12, d) * a;
+        if (o < 0.01) discard;
+        gl_FragColor = vec4(vec3(0.961, 0.945, 0.902) * o, o);
+      }`;
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+    gl.useProgram(prog);
+    const buf = (data, name, n, usage) => {
+      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, usage);
+      const loc = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, 0, 0);
+      return b;
+    };
+    const posBuf = buf(pos, 'p', 3, gl.DYNAMIC_DRAW);
+    buf(look, 's', 2, gl.STATIC_DRAW);
+    const U = n => gl.getUniformLocation(prog, n);
+    const uRot = U('rot'), uAspect = U('aspect'), uPx = U('px'), uShift = U('shift'), uZoom = U('zoom');
+    gl.uniform1f(U('cam'), CAM); gl.uniform1f(U('f'), F);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    const rotM = (rx, ry) => {
+      const a = Math.cos(rx), b = Math.sin(rx), c = Math.cos(ry), d = Math.sin(ry);
+      return new Float32Array([c, 0, -d, d * b, a, c * b, d * a, -b, c * a]);
+    };
+
+    let aspect = 1, shiftX = 0, shiftY = 0, zoom = 1;
+    let rx = 0, ry = 0, trx = 0, try_ = 0, mx = 9999, my = 9999, over = false;
+    let gather = calm ? 1 : 0, started = calm || !opt.waitIntro, t = 0;
+
+    const render = dt => {
+      t += dt;
+      if (!calm) {
+        if (started) gather = Math.min(1, gather + dt * 0.45);
+        const kSpring = 0.012 + gather * 0.03, damp = 0.86, R = 52, R2 = R * R;
+        const lx = mx * Math.cos(ry), ly = my * Math.cos(rx);
+        for (let i = 0; i < NL; i++) {
+          const j = i * 3, x = pos[j], y = pos[j + 1], z = pos[j + 2];
+          const wave = Math.sin(t * 1.6 + tgt[j] * 0.035 + tgt[j + 1] * 0.02) * 4;
+          let vx = vel[j] + (tgt[j] - x) * kSpring * gather;
+          let vy = vel[j + 1] + (tgt[j + 1] - y) * kSpring * gather;
+          let vz = vel[j + 2] + (tgt[j + 2] + wave - z) * kSpring * gather;
+          if (over) {
+            const dx = x - lx, dy = y - ly, d2 = dx * dx + dy * dy;
+            if (d2 < R2) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 2.2; vx += dx / d * f; vy += dy / d * f; vz += f * 1.6; }
+          }
+          vx *= damp; vy *= damp; vz *= damp;
+          vel[j] = vx; vel[j + 1] = vy; vel[j + 2] = vz;
+          pos[j] = x + vx; pos[j + 1] = y + vy; pos[j + 2] = z + vz;
+        }
+        rx += (trx + Math.sin(t * 0.5) * 0.06 - rx) * 0.05;
+        ry += (try_ + Math.sin(t * 0.35) * (opt.sway || 0.12) - ry) * 0.05;
+      }
+      RINGS.forEach(ring => {
+        const [ux, uy, uz, vx, vy, vz] = ring.m, a0 = t * ring.sp;
+        for (let j = 0; j < ring.n; j++) {
+          const a = a0 + j / ring.n * Math.PI * 2, c = Math.cos(a) * ring.r, s = Math.sin(a) * ring.r, o = (ring.start + j) * 3;
+          pos[o] = ux * c + vx * s; pos[o + 1] = uy * c + vy * s; pos[o + 2] = uz * c + vz * s;
+        }
+      });
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, pos.subarray(0, (NL + NR) * 3));
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniformMatrix3fv(uRot, false, rotM(rx, ry));
+      gl.drawArrays(gl.POINTS, 0, NL + NR);
+      gl.uniformMatrix3fv(uRot, false, rotM(t * 0.02 + rx * 0.3, t * 0.035 + ry * 0.3));
+      gl.drawArrays(gl.POINTS, NL + NR, ND);
+    };
+
+    const size = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2), w = host.clientWidth, h = host.clientHeight;
+      if (!w || !h) return;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      aspect = w / h;
+      [shiftX, shiftY] = opt.shift ? opt.shift(w, h) : [0, 0];
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform1f(uAspect, aspect);
+      gl.uniform1f(uPx, dpr * h / 380 * (opt.pointScale || 1));
+      gl.uniform2f(uShift, shiftX, shiftY);
+      // On tall, narrow screens shrink the scene so wide shapes (the map) still fit
+      zoom = opt.fit ? Math.min(1, aspect / opt.fit) : 1;
+      gl.uniform1f(uZoom, zoom);
+      if (calm) render(0);
+    };
+
+    addEventListener('pointermove', e => {
+      const r = host.getBoundingClientRect();
+      const nx = (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2), ny = (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2);
+      try_ = Math.max(-1, Math.min(1, nx)) * (opt.turn || 0.75);
+      trx = Math.max(-1, Math.min(1, ny)) * (opt.turn || 0.75) * 0.66;
+      over = e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
+      const half = CAM / F;
+      mx = (((e.clientX - r.left) / r.width * 2 - 1) - shiftX) / zoom * half * aspect;
+      my = (-((e.clientY - r.top) / r.height * 2 - 1) - shiftY) / zoom * half;
+    }, { passive: true });
+    host.addEventListener('pointerleave', () => { over = false; });
+
+    let visible = false, raf = 0, last = 0;
+    const loop = now => {
+      const dt = Math.min((now - last) / 1000 || 0, 0.05); last = now;
+      render(dt);
+      raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0;
+    };
+    const wake = () => { if (!calm && !raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(host);
+    document.addEventListener('visibilitychange', wake);
+    if (opt.waitIntro && !calm) {
+      const begin = () => { started = true; };
+      if (window.__jsco_intro) begin(); else addEventListener('jsco:intro', begin, { once: true });
+    }
+
+    host.prepend(canvas);
+    new ResizeObserver(size).observe(host);
+    size();
+
+    return {
+      burst() {
+        if (calm) return;
+        for (let i = 0; i < NL; i++) {
+          const j = i * 3, x = pos[j], y = pos[j + 1], z = pos[j + 2], d = Math.hypot(x, y, z) || 1, f = rnd(16, 36);
+          vel[j] += x / d * f; vel[j + 1] += y / d * f; vel[j + 2] += z / d * f + rnd(-6, 6);
+        }
+      },
+      setShape(i) {
+        if (!shapes[i] || tgt === shapes[i]) return;
+        tgt = shapes[i];
+        if (calm) { pos.set(tgt); render(0); return; }
+        for (let j = 0; j < NL * 3; j++) vel[j] += rnd(-5, 5);
+      }
+    };
   };
 
-  // Only animate while the tile is on screen and the tab is visible
-  let visible = true, raf = 0, last = 0;
-  const loop = now => {
-    const dt = Math.min((now - last) / 1000 || 0, 0.05); last = now;
-    render(dt);
-    raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0;
-  };
-  const wake = () => { if (!calm && !raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(tile);
-  document.addEventListener('visibilitychange', wake);
+  /* ---------- Hero: the particle monogram with orbit rings ---------- */
+  const tile = document.querySelector('.tile');
+  const hero = engine(tile, { shapes: [logoShape(small ? 3800 : 7000)], rings: true, dust: small ? 160 : 320, pointScale: 0.85, waitIntro: true });
+  if (hero) { tile.classList.add('gl'); addEventListener('jsco:burst', hero.burst); }
 
-  tile.prepend(canvas);
-  new ResizeObserver(size).observe(tile);
-  size();
-  tile.classList.add('gl');
-  wake();
+  /* ---------- Story: logo -> Australia -> phone, driven by scroll ---------- */
+  const story = document.querySelector('.story');
+  if (story) {
+    const n = small ? 3200 : 6000;
+    const s = engine(story.querySelector('.story-pin'), {
+      shapes: [logoShape(n), ausShape(n), phoneShape(n)], cam: 700, dust: small ? 220 : 460, pointScale: small ? 0.75 : 0.62,
+      turn: 0.45, sway: 0.25, fit: 1.1, shift: w => w > 900 ? [0.3, 0.04] : [0, 0.3]
+    });
+    if (s) {
+      story.classList.add('gl');
+      addEventListener('jsco:stage', e => s.setShape(e.detail));
+      addEventListener('jsco:burst', s.burst);
+      if (window.__jsco_stage) s.setShape(window.__jsco_stage);
+    }
+  }
 })();
 </script>
 </body>
