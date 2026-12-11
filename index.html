@@ -614,6 +614,135 @@
   .phone { --black: #0B0B0B; --ivory: #F5F1E6; --charcoal: #2E2E2E; --stone: #D6D0C5; --grey: #8C8C8C; --line-dark: #292929; }
   html.theming, html.theming *, html.theming *::before, html.theming *::after { transition: background-color 500ms var(--ease), color 500ms var(--ease), border-color 500ms var(--ease) !important; }
 
+  /* ---------- Packages: a building you add floors to ---------- */
+  .packages { border-top: 1px solid var(--line-dark); }
+  .pk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pk-tabs { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 48px; border-bottom: 1px solid var(--line-dark); }
+  .pk-tab {
+    position: relative; display: grid; gap: 4px; padding: 20px 24px 22px 0; margin: 0; background: none; border: 0; color: var(--grey); font: inherit; text-align: left; cursor: pointer;
+    transition: color var(--dur) var(--ease);
+  }
+  .pk-tab strong { font-size: clamp(1.1rem, 2vw, 1.55rem); font-weight: 500; letter-spacing: -0.012em; line-height: 1.2; }
+  .pk-tab span { font-size: .9rem; font-variant-numeric: tabular-nums; }
+  .pk-tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ivory); transform: scaleX(0); transform-origin: 0 50%; transition: transform 450ms var(--ease); }
+  .pk-tab:hover, .pk-tab[aria-selected="true"] { color: var(--ivory); }
+  .pk-tab[aria-selected="true"]::after { transform: none; }
+  .pk-tab:focus-visible, .pk-set:focus-visible, .pk-clear:focus-visible { outline: 2px solid var(--ivory); outline-offset: 4px; border-radius: var(--radius); }
+  .pk-panel[hidden] { display: none; }
+  .pk-panel > p:first-child, .pk-intro { max-width: 52ch; margin-bottom: 28px; color: var(--grey); }
+  .pk-set {
+    display: grid; grid-template-columns: 52px 1fr auto; gap: 4px 20px; width: 100%; margin: 0; padding: 24px 20px; border: 0; border-top: 1px solid var(--line-dark);
+    background: none; color: var(--ivory); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+  }
+  .pk-set:last-child { border-bottom: 1px solid var(--line-dark); }
+  .pk-set:hover { background: var(--raise); }
+  .pk-set strong { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.012em; line-height: 1.3; }
+  .pk-set b { font-weight: 500; line-height: 1.6; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pk-set span { grid-column: 2 / -1; font-size: .95rem; line-height: 1.5; }
+  .pk-set span + span { font-size: .86rem; color: var(--grey); }
+  .pk-set svg { grid-row: 1 / span 3; width: 46px; height: 44px; margin-top: 4px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; }
+  .pk-set svg path { transition: transform 450ms var(--ease); }
+  .pk-set:hover svg path { transform: translateY(calc(var(--i) * -3px)); }
+  .pk-set[aria-pressed="true"] { background: var(--ivory); color: var(--black); }
+  .pk-set[aria-pressed="true"] span + span { color: var(--charcoal); }
+  .pk-clear { background: none; border: 0; padding: 8px 0; color: var(--ivory); font: 500 .9rem var(--font); text-decoration: underline; text-underline-offset: .24em; cursor: pointer; }
+  .pk-full h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; letter-spacing: -0.022em; margin-bottom: 16px; }
+  .pk-full dl { margin: 0; }
+  .pk-full dl div { display: grid; grid-template-columns: 150px 1fr; gap: 4px 20px; padding: 18px 0; border-top: 1px solid var(--line-dark); }
+  .pk-full dt { font-weight: 500; }
+  .pk-full dd { margin: 0; color: var(--grey); font-size: .95rem; }
+
+  .pk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .pk-group { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .pk-group + .pk-group { margin-top: 56px; }
+  .pk-group legend { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; width: 100%; padding: 24px 0 16px; font-size: 1.2rem; font-weight: 500; }
+  .pk-group legend small { font-size: .85rem; font-weight: 400; color: var(--grey); }
+  .svc {
+    position: relative; display: grid; grid-template-columns: 22px 1fr auto; gap: 4px 16px; padding: 18px 0; cursor: pointer;
+    border-top: 1px solid var(--line-dark);
+  }
+  .svc input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .svc .box { width: 20px; height: 20px; margin-top: 2px; border: 1px solid var(--grey); border-radius: var(--radius); display: grid; place-items: center; transition: background-color var(--dur) var(--ease); }
+  .svc .box::after { content: ""; width: 10px; height: 5px; margin-top: -3px; border: solid var(--black); border-width: 0 0 1.5px 1.5px; rotate: -45deg; opacity: 0; }
+  .svc input:checked + .box { background: var(--ivory); border-color: var(--ivory); }
+  .svc input:checked + .box::after { opacity: 1; }
+  .svc:has(input:focus-visible) { outline: 2px solid var(--ivory); outline-offset: 4px; border-radius: var(--radius); }
+  .svc:hover .box { border-color: var(--ivory); }
+  .svc .n { font-weight: 500; line-height: 1.4; }
+  .svc .p { font-weight: 500; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; line-height: 1.4; }
+  .svc .d { grid-column: 2 / -1; max-width: 50ch; font-size: .92rem; line-height: 1.5; color: var(--grey); }
+  .svc .auto { grid-column: 2 / -1; display: flex; align-items: center; gap: 12px; margin-top: 4px; font-size: .8rem; color: var(--grey); }
+  .svc .auto i {
+    width: 58px; height: 6px; background: linear-gradient(90deg, var(--ivory) calc(var(--n) * 20%), var(--line-dark) 0);
+    -webkit-mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 12px); mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 12px);
+  }
+
+  .pk-out { position: sticky; top: 24px; border: 1px solid var(--line-dark); border-radius: var(--radius-lg); overflow: hidden; scroll-margin-top: 16px; }
+  .pk-stage { --w: 270px; position: relative; height: clamp(340px, calc(100vh - 330px), 520px); overflow: hidden; }
+  .pk-empty { position: absolute; left: 0; right: 0; top: 28px; text-align: center; color: var(--grey); opacity: 0; transition: opacity 300ms var(--ease); }
+  .pk-out.empty .pk-empty { opacity: 1; }
+  .pk-scene {
+    position: absolute; left: 50%; top: 50%; width: var(--w); height: var(--w); margin: calc(var(--w) / -2) 0 0 calc(var(--w) / -2);
+    transform: translateY(calc(var(--h, 0) * .433px));
+    transition: transform 700ms var(--ease);
+  }
+  /* Each face is projected on its own and painted bottom floor first, so browsers never have to depth-sort them. */
+  .pk-ground, .slab > * {
+    --iso: translate(calc(var(--w) / 2), calc(var(--w) / 2)) rotateX(60deg) rotateZ(calc(45deg + var(--turn, 0deg))) translate(calc(var(--w) / -2), calc(var(--w) / -2)) translate3d(var(--x, 0px), 0, var(--z, 0px));
+    transform-origin: 0 0;
+  }
+  .pk-ground { position: absolute; left: 0; top: 0; width: calc(var(--w) + 44px); height: calc(var(--w) + 44px); transform: var(--iso) translate(-22px, -22px); border: 1px solid var(--line-dark); }
+  .pk-ground::after { content: ""; position: absolute; inset: 21px; border: 1px dashed var(--grey); opacity: .6; }
+  .slab { position: absolute; inset: 0; pointer-events: none; }
+  .slab > * { position: absolute; left: 0; top: 0; pointer-events: auto; border: 1px solid var(--edge); background: var(--face); color: var(--ink); transition: transform 650ms var(--ease), opacity 350ms var(--ease), background-color var(--dur) var(--ease); transition-delay: var(--wait, 0ms); }
+  .slab { --face: var(--raise); --edge: #5a5a5a; --ink: var(--ivory); }
+  .slab.core { --face: var(--ivory); --edge: #a9a397; --ink: var(--black); }
+  .slab.hot { --face: var(--charcoal); --edge: var(--ivory); }
+  .slab.core.hot { --face: var(--white); }
+  .slab .top { width: 100%; height: 100%; transform: var(--iso); }
+  .slab .side { display: flex; align-items: center; width: 100%; height: var(--t); padding: 0 12px; overflow: hidden; white-space: nowrap; font-size: var(--fs); font-weight: 500; line-height: 1; transform: var(--iso) translateY(var(--w)) rotateX(-90deg); }
+  .slab .side.r { justify-content: flex-end; transform: var(--iso) translate(var(--w), var(--w)) rotateZ(-90deg) rotateX(-90deg); font-variant-numeric: tabular-nums; }
+  .slab.core .side.r { --face: var(--stone); }
+  :root[data-theme="light"] .slab.core .side.r { --face: #2E2E2E; }
+  .pk-out.edit .slab > * { cursor: pointer; }
+  .slab.away > * { opacity: 0; pointer-events: none; }
+  .pk-sum { padding: 24px 28px 28px; border-top: 1px solid var(--line-dark); background: var(--black); }
+  .pk-sum h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .pk-sum h3 small { font-size: .9rem; font-weight: 400; letter-spacing: 0; color: var(--grey); white-space: nowrap; }
+  .pk-total { margin: 8px 0 20px; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 500; letter-spacing: -0.022em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .pk-total small { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--grey); }
+  .pk-sum .btn { width: 100%; justify-content: center; }
+  .pk-note { margin-top: 32px; max-width: 62ch; font-size: .88rem; color: var(--grey); }
+  .pk-bar { display: none; }
+  /* Six menu links: keep the header on one line */
+  .top nav a, .brand b, .top .btn { white-space: nowrap; }
+  .top nav ul { gap: 22px; }
+  .top nav a { letter-spacing: .04em; font-size: .76rem; }
+  @media (max-width: 1060px) and (min-width: 901px) { .top .btn, .brand small { display: none; } .top nav ul { gap: 16px; } }
+  @media (max-width: 900px) {
+    .pk-grid { grid-template-columns: minmax(0, 1fr); }
+    .pk-out { position: relative; top: 0; order: -1; }
+    .pk-stage { height: 440px; }
+    .pk-bar {
+      position: sticky; bottom: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0;
+      background: var(--black); border-top: 1px solid var(--line-dark); font-weight: 500; font-variant-numeric: tabular-nums;
+    }
+    .pk-bar .link { min-height: 44px; white-space: nowrap; }
+  }
+  @media (max-width: 480px) {
+    .pk-tabs { margin-bottom: 28px; gap: 12px; }
+    .pk-tab { align-content: start; padding: 14px 0 16px; }
+    .pk-tab strong { font-size: 1rem; }
+    .pk-tab span { font-size: .78rem; }
+    .pk-set { grid-template-columns: 1fr auto; padding: 20px 14px; }
+    .pk-set svg { display: none; }
+    .pk-set span { grid-column: 1 / -1; }
+    .pk-full dl div { grid-template-columns: 1fr; }
+    .pk-stage { --w: 205px; height: 400px; }
+    .pk-sum { padding: 20px; }
+    .pk-total small { display: block; margin-top: 4px; }
+  }
+
   /* ---------- Small screens ---------- */
   @media (max-width: 900px) {
     .top nav { display: none; }
@@ -678,6 +807,7 @@
   <nav aria-label="Sections">
     <ul>
       <li><a href="#services">Services</a></li>
+      <li><a href="#packages">Packages</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#process">Process</a></li>
       <li><a href="#about">About</a></li>
@@ -755,6 +885,76 @@
           <ul class="chips" aria-label="Includes"><li>Audience research</li><li>Positioning</li><li>Creator partnerships</li></ul>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <!-- PACKAGES: edit a price in data-lo / data-hi AND in its .p text (then the bundle and tab totals). Each bundle lists its services in data-set. -->
+  <section id="packages" class="packages" aria-labelledby="packages-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">Packages</span><h2 id="packages-title">Build your package, floor by floor</h2></div>
+        <p>Take one service, a bundle that works well together, or AI set up across your whole business. The price updates as you build.</p>
+      </div>
+      <div class="pk-tabs" role="tablist" aria-label="Ways to buy">
+        <button type="button" class="pk-tab" role="tab" id="pk-tab-1" aria-controls="pk-panel-1" aria-selected="false"><strong>Individual</strong><span>From $199/mo</span></button>
+        <button type="button" class="pk-tab" role="tab" id="pk-tab-2" aria-controls="pk-panel-2" aria-selected="true"><strong>Bundles</strong><span>From $1,395/mo</span></button>
+        <button type="button" class="pk-tab" role="tab" id="pk-tab-3" aria-controls="pk-panel-3" aria-selected="false"><strong>Full package</strong><span>From $7,585/mo</span></button>
+      </div>
+      <div class="pk-grid">
+        <div class="pk-list">
+        <div class="pk-panel" role="tabpanel" id="pk-panel-1" aria-labelledby="pk-tab-1">
+          <p>Choose only what you need. Each service you add becomes a floor. <button type="button" class="pk-clear">Clear all</button></p>
+          <fieldset class="pk-group"><legend>Everyday services <small>Fixed monthly price</small></legend>
+            <label class="svc"><input type="checkbox" value="lead" data-core data-lo="299" data-hi="299" checked><span class="box"></span><span class="n">Lead response &amp; booking</span><span class="p">$299</span><span class="d">Automatically responds to enquiries, qualifies leads, follows up and books appointments.</span></label>
+            <label class="svc"><input type="checkbox" value="review" data-core data-lo="199" data-hi="199" checked><span class="box"></span><span class="n">Review &amp; local visibility</span><span class="p">$199</span><span class="d">Requests genuine customer reviews, drafts responses and monitors business listings.</span></label>
+            <label class="svc"><input type="checkbox" value="social" data-core data-lo="399" data-hi="399" checked><span class="box"></span><span class="n">Social content engine</span><span class="p">$399</span><span class="d">Generates captions, creates content from approved assets and schedules social media posts.</span></label>
+            <label class="svc"><input type="checkbox" value="web" data-core data-lo="199" data-hi="199" checked><span class="box"></span><span class="n">Website care &amp; conversion</span><span class="p">$199</span><span class="d">Monitors websites, broken links, contact forms, uptime and conversion issues.</span></label>
+            <label class="svc"><input type="checkbox" value="retain" data-core data-lo="299" data-hi="299" checked><span class="box"></span><span class="n">Customer retention engine</span><span class="p">$299</span><span class="d">Automates customer follow-ups, rebooking, reminders and reactivation campaigns.</span></label>
+          </fieldset>
+          <fieldset class="pk-group"><legend>AI systems <small>Monthly price depends on scope</small></legend>
+            <label class="svc"><input type="checkbox" value="reception" data-lo="399" data-hi="999"><span class="box"></span><span class="n">AI receptionist &amp; virtual employee</span><span class="p">$399&ndash;$999</span><span class="d">Answers telephone calls 24/7, handles enquiries, books appointments and transfers complex calls to staff.</span><span class="auto">Automation <i style="--n:5"></i><span class="pk-sr">5 out of 5</span></span></label>
+            <label class="svc"><input type="checkbox" value="leadgen" data-lo="999" data-hi="2500"><span class="box"></span><span class="n">Automated lead generation system</span><span class="p">$999&ndash;$2,500</span><span class="d">Runs advertising, captures enquiries, qualifies prospects and books potential customers into a sales pipeline.</span><span class="auto">Automation <i style="--n:4"></i><span class="pk-sr">4 out of 5</span></span></label>
+            <label class="svc"><input type="checkbox" value="quote" data-lo="499" data-hi="1499"><span class="box"></span><span class="n">AI quoting &amp; proposal system</span><span class="p">$499&ndash;$1,499</span><span class="d">Creates professional quotes from approved pricing rules, sends proposals and follows up on outstanding quotes.</span><span class="auto">Automation <i style="--n:5"></i><span class="pk-sr">5 out of 5</span></span></label>
+            <label class="svc"><input type="checkbox" value="recover" data-lo="499" data-hi="1499"><span class="box"></span><span class="n">Lost revenue recovery system</span><span class="p">$499&ndash;$1,499</span><span class="d">Reactivates past customers, follows up on abandoned enquiries and recovers missed sales opportunities.</span><span class="auto">Automation <i style="--n:5"></i><span class="pk-sr">5 out of 5</span></span></label>
+            <label class="svc"><input type="checkbox" value="ads" data-lo="799" data-hi="2000"><span class="box"></span><span class="n">AI advertising &amp; creative engine</span><span class="p">$799&ndash;$2,000</span><span class="d">Produces ad variations, monitors campaign performance and recommends or applies approved optimisations.</span><span class="auto">Automation <i style="--n:3"></i><span class="pk-sr">3 out of 5</span></span></label>
+            <label class="svc"><input type="checkbox" value="admin" data-lo="799" data-hi="2500"><span class="box"></span><span class="n">AI business administration</span><span class="p">$799&ndash;$2,500</span><span class="d">Processes enquiries, organises emails, generates documents and automates repetitive administrative workflows.</span><span class="auto">Automation <i style="--n:4"></i><span class="pk-sr">4 out of 5</span></span></label>
+            <label class="svc"><input type="checkbox" value="support" data-lo="399" data-hi="1499"><span class="box"></span><span class="n">AI customer support agent</span><span class="p">$399&ndash;$1,499</span><span class="d">Answers customer questions using company information, handles routine requests and escalates complex issues.</span><span class="auto">Automation <i style="--n:5"></i><span class="pk-sr">5 out of 5</span></span></label>
+            <label class="svc"><input type="checkbox" value="ecom" data-lo="999" data-hi="3000"><span class="box"></span><span class="n">E-commerce growth automation</span><span class="p">$999&ndash;$3,000</span><span class="d">Automates abandoned cart campaigns, product content, customer segmentation, upselling and retention.</span><span class="auto">Automation <i style="--n:4"></i><span class="pk-sr">4 out of 5</span></span></label>
+            <label class="svc"><input type="checkbox" value="seo" data-lo="499" data-hi="1499"><span class="box"></span><span class="n">Automated local SEO engine</span><span class="p">$499&ndash;$1,499</span><span class="d">Monitors search visibility, manages business listings, creates approved website content and tracks competitors.</span><span class="auto">Automation <i style="--n:4"></i><span class="pk-sr">4 out of 5</span></span></label>
+            <label class="svc"><input type="checkbox" value="bi" data-lo="299" data-hi="999"><span class="box"></span><span class="n">Business intelligence &amp; reporting</span><span class="p">$299&ndash;$999</span><span class="d">Connects business data and automatically produces performance reports, revenue insights and recommendations.</span><span class="auto">Automation <i style="--n:5"></i><span class="pk-sr">5 out of 5</span></span></label>
+          </fieldset>
+        </div>
+        <div class="pk-panel" role="tabpanel" id="pk-panel-2" aria-labelledby="pk-tab-2">
+          <p>Services that work well together. Pick one, then open Individual to add or remove anything.</p>
+          <button type="button" class="pk-set" data-set="lead review social web retain" aria-pressed="true"><svg viewBox="0 0 46 44" aria-hidden="true"><path style="--i:0" d="M2 33v4l21 9 21-9v-4l-21 9z"/><path style="--i:1" d="M2 27v4l21 9 21-9v-4l-21 9z"/><path style="--i:2" d="M2 21v4l21 9 21-9v-4l-21 9z"/><path style="--i:3" d="M2 15v4l21 9 21-9v-4l-21 9z"/><path style="--i:4" d="M2 9v4l21 9 21-9v-4l-21 9zl21-9 21 9" /></svg><strong>The Foundation</strong><b>$1,395/mo</b><span>Enquiries answered, reviews requested, socials posted, your website watched and customers brought back.</span><span>Lead response &amp; booking, Review &amp; local visibility, Social content engine, Website care &amp; conversion, Customer retention engine</span></button>
+          <button type="button" class="pk-set" data-set="reception support admin" aria-pressed="false"><svg viewBox="0 0 46 44" aria-hidden="true"><path style="--i:0" d="M2 33v4l21 9 21-9v-4l-21 9z"/><path style="--i:1" d="M2 27v4l21 9 21-9v-4l-21 9z"/><path style="--i:2" d="M2 21v4l21 9 21-9v-4l-21 9zl21-9 21 9" /></svg><strong>The Front Desk</strong><b>From $1,597/mo</b><span>Calls answered, questions handled and the paperwork kept moving.</span><span>AI receptionist &amp; virtual employee, AI customer support agent, AI business administration</span></button>
+          <button type="button" class="pk-set" data-set="leadgen ads quote seo" aria-pressed="false"><svg viewBox="0 0 46 44" aria-hidden="true"><path style="--i:0" d="M2 33v4l21 9 21-9v-4l-21 9z"/><path style="--i:1" d="M2 27v4l21 9 21-9v-4l-21 9z"/><path style="--i:2" d="M2 21v4l21 9 21-9v-4l-21 9z"/><path style="--i:3" d="M2 15v4l21 9 21-9v-4l-21 9zl21-9 21 9" /></svg><strong>The Sales Floor</strong><b>From $2,796/mo</b><span>Get found, run the ads, send the quotes and follow them up.</span><span>Automated lead generation system, AI advertising &amp; creative engine, AI quoting &amp; proposal system, Automated local SEO engine</span></button>
+          <button type="button" class="pk-set" data-set="recover ecom bi" aria-pressed="false"><svg viewBox="0 0 46 44" aria-hidden="true"><path style="--i:0" d="M2 33v4l21 9 21-9v-4l-21 9z"/><path style="--i:1" d="M2 27v4l21 9 21-9v-4l-21 9z"/><path style="--i:2" d="M2 21v4l21 9 21-9v-4l-21 9zl21-9 21 9" /></svg><strong>The Growth Room</strong><b>From $1,797/mo</b><span>Win back missed sales, grow your online store and see the numbers.</span><span>Lost revenue recovery system, E-commerce growth automation, Business intelligence &amp; reporting</span></button>
+        </div>
+        <div class="pk-panel pk-full" role="tabpanel" id="pk-panel-3" aria-labelledby="pk-tab-3">
+          <h3>The Whole Building</h3>
+          <p class="pk-intro">AI built into every part of your business. All 15 services, tailored to how you already work: your tools, your pricing rules and your customers. Some services overlap, so your quote covers only what your business needs.</p>
+          <dl>
+            <div><dt>Front desk</dt><dd>Lead response &amp; booking, AI receptionist &amp; virtual employee, AI customer support agent</dd></div>
+            <div><dt>Marketing</dt><dd>Automated lead generation system, AI advertising &amp; creative engine, Social content engine, Automated local SEO engine, Review &amp; local visibility</dd></div>
+            <div><dt>Sales</dt><dd>AI quoting &amp; proposal system, Lost revenue recovery system, E-commerce growth automation</dd></div>
+            <div><dt>Customers</dt><dd>Customer retention engine</dd></div>
+            <div><dt>Operations</dt><dd>AI business administration, Website care &amp; conversion, Business intelligence &amp; reporting</dd></div>
+          </dl>
+        </div>
+          <p class="pk-note">Prices are in Australian dollars, per month. Your written quote confirms the final price, including any GST and advertising spend, before anything starts.</p>
+        </div>
+        <div class="pk-out" id="package">
+          <div class="pk-stage" aria-hidden="true"><p class="pk-empty">Add a service to lay the first floor.</p><div class="pk-scene"><div class="pk-ground"></div></div></div>
+          <div class="pk-sum">
+            <h3><span id="pk-name">The Foundation</span><small id="pk-count">5 services</small></h3>
+            <p class="pk-total"><span id="pk-total">$1,395</span> <small>AUD per month</small></p>
+            <a href="mailto:hello@jaketepaa.space" class="btn" id="pk-send">Email Jake this package</a>
+            <span class="pk-sr" role="status" id="pk-live"></span>
+          </div>
+        </div>
+        <div class="pk-bar"><span id="pk-bar">$1,395/mo</span><a href="#package" class="link">See your package</a></div>
+      </div>
     </div>
   </section>
 
@@ -1556,14 +1756,14 @@
     setSound(!soundOn);
     try { localStorage.setItem('jsco-sound', soundOn ? 'on' : 'off'); } catch (e) {}
   });
-  const hoverable = 'a, button, .chip, .tile, .card, .plate, .portrait, .ba';
+  const hoverable = 'a, button, .chip, .svc, .tile, .card, .plate, .portrait, .ba';
   document.addEventListener('pointerover', e => {
     if (!soundOn || e.pointerType !== 'mouse') return;
     const el = e.target.closest(hoverable);
     if (el && !el.contains(e.relatedTarget)) sfx.tick();
   });
   document.addEventListener('click', e => { if (soundOn && e.target.closest('a, button:not(#sound-toggle), .chip, .tile')) sfx.tap(); });
-  document.addEventListener('change', e => { if (soundOn && e.target.matches('.chip input')) sfx.tick(); });
+  document.addEventListener('change', e => { if (soundOn && e.target.matches('.chip input, .svc input')) sfx.tick(); });
   addEventListener('jsco:stage', () => { if (soundOn) sfx.stage(); });
   addEventListener('jsco:burst', () => { if (soundOn) sfx.burst(); });
   addEventListener('jsco:swoosh', () => { if (soundOn) sfx.swoosh(); });
@@ -1638,6 +1838,127 @@
       })(t0);
     }, { threshold: 0.6 }).observe(ba);
   });
+
+  /* ---------- Packages: each chosen service becomes a floor in a 3D building ---------- */
+  const pk = document.getElementById('packages');
+  if (pk) {
+    const boxes = [...pk.querySelectorAll('.svc input')], sets = [...pk.querySelectorAll('.pk-set')];
+    const scene = pk.querySelector('.pk-scene'), stageEl = pk.querySelector('.pk-stage'), outEl = pk.querySelector('.pk-out');
+    const $ = id => document.getElementById(id);
+    const money = n => '$' + n.toLocaleString('en-AU');
+    const range = (lo, hi) => lo === hi ? money(lo) : `${money(lo)}–${money(hi)}`;
+    const nameOf = b => b.parentElement.querySelector('.n').textContent;
+    const slabs = new Map();
+    let shown = null, tween = 0;
+    const makeSlab = b => {
+      const el = document.createElement('div');
+      el.className = 'slab away' + ('core' in b.dataset ? ' core' : '');
+      el.innerHTML = '<div class="top"></div><div class="side"></div><div class="side r"></div>';
+      el.children[1].textContent = nameOf(b);
+      el.children[2].textContent = range(+b.dataset.lo, +b.dataset.hi);
+      el.addEventListener('click', () => { if (!outEl.classList.contains('edit')) return; b.checked = false; b.dispatchEvent(new Event('change', { bubbles: true })); });
+      return el;
+    };
+    const render = animate => {
+      const on = boxes.filter(b => b.checked), n = on.length;
+      // Floors get thinner as the building grows so it always fits its frame
+      const room = (stageEl.clientHeight - scene.offsetWidth * 0.7072 - 56) / 0.866;
+      const gap = Math.max(12, Math.min(44, room / Math.max(n, 1))), thick = gap - Math.min(5, gap * 0.14);
+      scene.style.setProperty('--t', thick.toFixed(1) + 'px');
+      scene.style.setProperty('--fs', Math.min(13, thick * 0.66).toFixed(1) + 'px');
+      scene.style.setProperty('--h', (n * gap).toFixed(0));
+      slabs.forEach((el, b) => {
+        if (b.checked) return;
+        slabs.delete(b);
+        el.style.setProperty('--wait', '0ms'); el.style.setProperty('--x', '90px'); el.classList.add('away');
+        setTimeout(() => el.remove(), calm ? 0 : 400);
+      });
+      let fresh = 0;
+      on.forEach((b, i) => {
+        const z = ((i + 1) * gap).toFixed(1) + 'px';
+        let el = slabs.get(b);
+        if (!el) {
+          el = makeSlab(b); slabs.set(b, el);
+          el.style.setProperty('--z', (i + 1) * gap + (animate ? 150 : 0) + 'px');
+          scene.append(el); void el.offsetWidth;
+          el.style.setProperty('--wait', animate ? 80 * fresh++ + 'ms' : '0ms');
+          el.classList.remove('away');
+        } else el.style.setProperty('--wait', '0ms');
+        el.style.setProperty('--z', z);
+        el.style.zIndex = i + 1;
+      });
+      outEl.classList.toggle('empty', !n);
+
+      const lo = on.reduce((t, b) => t + +b.dataset.lo, 0), hi = on.reduce((t, b) => t + +b.dataset.hi, 0);
+      const key = on.map(b => b.value).sort().join(' ');
+      const whole = n === boxes.length;
+      const match = sets.find(s => s.dataset.set.split(' ').sort().join(' ') === key);
+      sets.forEach(s => s.setAttribute('aria-pressed', String(s === match)));
+      const name = match ? match.querySelector('strong').textContent : whole ? 'The Whole Building' : n === 1 ? 'A single service' : n ? 'Your own package' : 'Nothing added yet';
+      const count = `${n} service${n === 1 ? '' : 's'}`, total = whole ? 'From ' + money(lo) : range(lo, hi);
+      $('pk-name').textContent = name; $('pk-count').textContent = count; $('pk-bar').textContent = total + '/mo';
+      if (animate) $('pk-live').textContent = `${name}, ${count}, ${total} Australian dollars per month`;
+      cancelAnimationFrame(tween);
+      const from = shown || [lo, hi], t0 = performance.now();
+      shown = [lo, hi];
+      if (!animate || calm) $('pk-total').textContent = total;
+      else (function step(now) {
+        const k = Math.min(Math.max(now - t0, 0) / 500, 1), e = 1 - (1 - k) ** 3;
+        $('pk-total').textContent = k < 1 ? whole ? 'From ' + money(Math.round(from[0] + (lo - from[0]) * e)) : range(Math.round(from[0] + (lo - from[0]) * e), Math.round(from[1] + (hi - from[1]) * e)) : total;
+        if (k < 1) tween = requestAnimationFrame(step);
+      })(t0);
+      const lines = on.map(b => `- ${nameOf(b)}: ${range(+b.dataset.lo, +b.dataset.hi)}/mo`).join('\n');
+      const body = n ? `Hi Jake,\n\nI built a package on your site.\n\n${match || whole ? name + '\n' : ''}${lines}\n\nTotal: ${total} AUD per month\n\nA bit about us:\n` : 'Hi Jake,\n\nI’d like to talk about a package.\n\nA bit about us:\n';
+      $('pk-send').textContent = n ? whole ? 'Ask for a tailored quote' : 'Email Jake this package' : 'Ask Jake about packages';
+      $('pk-send').href = `mailto:hello@jaketepaa.space?subject=${encodeURIComponent('Package: ' + (match || whole ? name : n ? count : 'enquiry'))}&body=${encodeURIComponent(body)}`;
+    };
+    const choose = want => {
+      boxes.forEach(b => { b.checked = want(b.value); });
+      render(true);
+      dispatchEvent(new Event('jsco:swoosh'));
+    };
+    const chooseSet = s => { const want = s.dataset.set.split(' '); choose(v => want.includes(v)); };
+    sets.forEach(s => s.addEventListener('click', () => chooseSet(s)));
+    pk.querySelector('.pk-clear').addEventListener('click', () => choose(() => false));
+    // Three ways to buy: the building carries over into Individual so a bundle can be adjusted
+    const tabs = [...pk.querySelectorAll('.pk-tab')], panels = [...pk.querySelectorAll('.pk-panel')];
+    let lastSet = sets[0];
+    const openTab = (i, act) => {
+      tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; panels[j].hidden = i !== j; });
+      outEl.classList.toggle('edit', i === 0);
+      if (!act) return;
+      if (i === 2) choose(() => true);
+      else if (i === 1) chooseSet(sets.find(s => s.getAttribute('aria-pressed') === 'true') || lastSet);
+      else if (boxes.every(b => b.checked)) chooseSet(lastSet);
+    };
+    sets.forEach(s => s.addEventListener('click', () => { lastSet = s; }));
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => openTab(i, true));
+      t.addEventListener('keydown', e => {
+        const to = { ArrowRight: (i + 1) % 3, ArrowLeft: (i + 2) % 3, Home: 0, End: 2 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault(); tabs[to].focus(); openTab(to, true);
+      });
+    });
+    openTab(1, false);
+    boxes.forEach(b => {
+      b.addEventListener('change', () => render(true));
+      const hot = on => () => { const el = slabs.get(b); if (el) el.classList.toggle('hot', on); };
+      b.parentElement.addEventListener('pointerenter', hot(true));
+      b.parentElement.addEventListener('pointerleave', hot(false));
+    });
+    if (fine && !calm) {
+      stageEl.addEventListener('pointermove', e => {
+        const r = stageEl.getBoundingClientRect();
+        scene.style.setProperty('--turn', ((e.clientX - r.left) / r.width - 0.5) * 24 + 'deg');
+      });
+      stageEl.addEventListener('pointerleave', () => scene.style.setProperty('--turn', '0deg'));
+    }
+    addEventListener('resize', () => render(false));
+    // Build the first package in front of the visitor
+    if (calm || !('IntersectionObserver' in window)) render(false);
+    else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); render(true); } }, { threshold: 0.3 }).observe(stageEl);
+  }
 
   /* ---------- A little note in the browser tab when someone switches away ---------- */
   const title = document.title;
