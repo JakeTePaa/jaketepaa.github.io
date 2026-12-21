@@ -11,9 +11,50 @@
 <meta property="og:title" content="Jake&#8217;s Space &amp; Co. | AI for your business, built in Australia">
 <meta property="og:description" content="AI that answers enquiries, follows up leads, creates content and handles admin for businesses of all kinds.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://jaketepaa.space/images/icon.png">
-<link rel="icon" type="image/png" href="images/icon.png">
-<link rel="apple-touch-icon" href="images/icon.png">
+<meta property="og:url" content="https://jaketepaa.space/">
+<meta property="og:image" content="https://jaketepaa.space/images/logo-mark.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jake&#8217;s Space &amp; Co. | AI for your business, built in Australia">
+<meta name="twitter:description" content="AI that answers enquiries, follows up leads, creates content and handles admin for businesses of all kinds.">
+<meta name="twitter:image" content="https://jaketepaa.space/images/logo-mark.png">
+<link rel="canonical" href="https://jaketepaa.space/">
+<link rel="icon" type="image/png" href="images/logo-mark.png">
+<link rel="apple-touch-icon" href="images/logo-mark.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Jake's Space & Co.",
+  "url": "https://jaketepaa.space/",
+  "email": "jakesaispace@gmail.com",
+  "description": "AI setup and automation, content and growth planning for Australian businesses.",
+  "areaServed": [
+    { "@type": "City", "name": "Sydney" },
+    { "@type": "Country", "name": "Australia" }
+  ],
+  "founder": { "@type": "Person", "name": "Jake" },
+  "sameAs": ["https://www.linkedin.com/in/jake-te-paa-8a160b389"]
+}
+</script>
+<script>
+  /* Site config: the one place to update these values.
+     LINKEDIN_URL drives the "Connect on LinkedIn" links (contact + footer);
+     keep it in step with the structured data "sameAs" above. */
+  const LINKEDIN_URL = "https://www.linkedin.com/in/jake-te-paa-8a160b389";
+  /* GA_MEASUREMENT_ID: paste a GA4 measurement ID (G-XXXXXXXXXX) to enable
+     analytics. While empty, no tracking loads. See privacy.html. */
+  const GA_MEASUREMENT_ID = "";
+  if (GA_MEASUREMENT_ID) {
+    const ga = document.createElement("script");
+    ga.async = true;
+    ga.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_MEASUREMENT_ID;
+    document.head.append(ga);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", GA_MEASUREMENT_ID);
+  }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..600&display=swap" rel="stylesheet">
@@ -33,7 +74,7 @@
     /* Functional status colours, kept for states only */
     --success: #2F6B4F;
     --warning: #9A6A12;
-    --error: #A33A2B;
+    --error: #E8A196;
 
     /* Type */
     --font: "Helvetica Neue", "Neue Haas Grotesk Text", "Helvetica Now Text", Helvetica, Inter, Arial, sans-serif;
@@ -480,7 +521,7 @@
     height: 54px; padding: 0 16px; border-radius: var(--radius); border: 1px solid var(--line-dark); background: var(--raise); color: var(--ivory);
     font: 400 1.05rem var(--font); letter-spacing: normal; text-transform: none; transition: border-color var(--dur) var(--ease);
   }
-  .field input::placeholder { color: #6b6b6b; }
+  .field input::placeholder { color: #9a968c; }
   .field input:hover { border-color: var(--grey); }
   .field input:focus-visible { outline: 2px solid var(--ivory); outline-offset: 2px; }
   .chipset { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; border: 0; min-width: 0; }
@@ -785,6 +826,35 @@
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+
+  /* ---------- Demo embed, mobile menu, contact details ---------- */
+  .demo-panel { border: 1px solid var(--line-dark); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: clamp(48px, 7vw, 80px); background: var(--black); }
+  .demo-panel iframe { display: block; width: 100%; height: min(820px, 92svh); border: 0; }
+  .demo-note { padding: 14px 20px; border-top: 1px solid var(--line-dark); font-size: .85rem; color: var(--grey); }
+  .menu-toggle { display: none; }
+  .contact-email { margin-top: 22px; color: var(--grey); }
+  .contact-email a { color: var(--ivory); font-weight: 500; }
+  footer .foot-links { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; }
+  @media (max-width: 900px) {
+    .menu-toggle {
+      display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px;
+      background: none; border: 1px solid var(--line-dark); border-radius: var(--radius);
+      color: var(--ivory); font: 500 .8rem/1 var(--font); letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+    }
+    .top { position: relative; }
+    .top nav.open {
+      display: block; position: absolute; top: 100%; left: 0; right: 0; z-index: 40;
+      background: var(--black); border-bottom: 1px solid var(--line-dark); padding: 8px var(--gutter) 20px;
+    }
+    .top nav.open ul { flex-direction: column; gap: 0; }
+    .top nav.open a { display: flex; align-items: center; min-height: 48px; border-top: 1px solid var(--line-dark); }
+    .top nav.open li:first-child a { border-top: 0; }
+    .tile { order: 0; }
+  }
+  @media (max-width: 480px) {
+    .top .btn { display: inline-flex; min-height: 42px; padding: 0 14px; }
+    .tools .toggle { display: none; }
+  }
 </style>
 <script>
   /* Apply a saved light theme before first paint so there is no flash. */
@@ -795,7 +865,7 @@
     try { seen = sessionStorage.getItem("jsco-seen"); } catch (e) {}
     d.classList.add("intro");
     if (!seen) d.classList.add("loading");
-    setTimeout(function () { d.classList.remove("intro", "loading"); }, 5000);
+    setTimeout(function () { d.classList.remove("intro", "loading"); }, 2500);
   }
 </script>
 </head>
@@ -808,10 +878,11 @@
     <span class="rule" aria-hidden="true"></span>
     <span class="word"><b>Jake&#8217;s Space &amp; Co.</b><small>AI and marketing</small></span>
   </a>
-  <nav aria-label="Sections">
+  <nav aria-label="Sections" id="site-nav">
     <ul>
       <li><a href="#services">Services</a></li>
       <li><a href="#packages">Packages</a></li>
+      <li><a href="#try">Demo</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#process">Process</a></li>
       <li><a href="#about">About</a></li>
@@ -819,13 +890,14 @@
     </ul>
   </nav>
   <div class="tools">
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <button type="button" class="toggle" id="sound-toggle" aria-pressed="false" aria-label="Turn sound on" title="Sound">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on-only" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="off-only" d="M16 10l4 4M20 10l-4 4"/></svg>
     </button>
     <button type="button" class="toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to light theme" title="Theme">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor" stroke="none"/></svg>
     </button>
-    <a href="#contact" class="btn">Email Jake</a>
+    <a href="mailto:jakesaispace@gmail.com" class="btn">Email Jake</a>
   </div>
 </header>
 
@@ -834,9 +906,10 @@
     <div>
       <span class="eyebrow">AI and marketing · Australia</span>
       <h1 id="hero-title">Put AI to work <em>in your business.</em></h1>
-      <p class="lead">I'm Jake, <strong>based in Australia</strong>. I set up AI that answers enquiries, follows up leads, creates your content and handles the admin, so you get time back for the work only you can do.</p>
+      <p class="lead">I'm Jake, <strong>based in Sydney, Australia</strong>. I set up AI that answers enquiries, follows up leads, creates your content and handles the admin, so you get time back for the work only you can do.</p>
       <div class="actions">
-        <a href="#contact" class="btn">Email Jake</a>
+        <a href="mailto:jakesaispace@gmail.com" class="btn">Email Jake</a>
+        <a href="#try" class="link">Watch the 2-minute demo</a>
         <a href="#packages" class="link">See packages</a>
       </div>
     </div>
@@ -892,7 +965,7 @@
     </div>
   </section>
 
-  <!-- PACKAGES: edit a price in data-lo / data-hi AND in its .p text (then the bundle and tab totals). The bundle discount is BUNDLE_OFF in the script; it applies to every complete bundle. Each bundle lists its services in data-set. -->
+  <!-- PACKAGES -->
   <section id="packages" class="packages" aria-labelledby="packages-title">
     <div class="wrap">
       <div class="section-head">
@@ -916,7 +989,7 @@
             <label class="svc"><input type="checkbox" value="retain" data-core data-lo="299" data-hi="299" checked><span class="box"></span><span class="n">Customer retention engine</span><span class="p">$299</span><span class="d">Automates customer follow-ups, rebooking, reminders and reactivation campaigns.</span></label>
           </fieldset>
           <fieldset class="pk-group"><legend>AI systems <small>Monthly price depends on scope</small></legend>
-            <label class="svc"><input type="checkbox" value="reception" data-lo="399" data-hi="999"><span class="box"></span><span class="n">AI receptionist &amp; virtual employee</span><span class="p">$399&ndash;$999</span><span class="d">Answers telephone calls 24/7, handles enquiries, books appointments and transfers complex calls to staff.</span><span class="auto">Automation <i style="--n:5"></i><span class="pk-sr">5 out of 5</span></span></label>
+            <label class="svc"><input type="checkbox" value="reception" data-lo="399" data-hi="999"><span class="box"></span><span class="n">AI receptionist &amp; virtual employee</span><span class="p">$399&ndash;$999</span><span class="d">Answers telephone calls around the clock, handles enquiries, books appointments and transfers complex calls to staff.</span><span class="auto">Automation <i style="--n:5"></i><span class="pk-sr">5 out of 5</span></span></label>
             <label class="svc"><input type="checkbox" value="leadgen" data-lo="999" data-hi="2500"><span class="box"></span><span class="n">Automated lead generation system</span><span class="p">$999&ndash;$2,500</span><span class="d">Runs advertising, captures enquiries, qualifies prospects and books potential customers into a sales pipeline.</span><span class="auto">Automation <i style="--n:4"></i><span class="pk-sr">4 out of 5</span></span></label>
             <label class="svc"><input type="checkbox" value="quote" data-lo="499" data-hi="1499"><span class="box"></span><span class="n">AI quoting &amp; proposal system</span><span class="p">$499&ndash;$1,499</span><span class="d">Creates professional quotes from approved pricing rules, sends proposals and follows up on outstanding quotes.</span><span class="auto">Automation <i style="--n:5"></i><span class="pk-sr">5 out of 5</span></span></label>
             <label class="svc"><input type="checkbox" value="recover" data-lo="499" data-hi="1499"><span class="box"></span><span class="n">Lost revenue recovery system</span><span class="p">$499&ndash;$1,499</span><span class="d">Reactivates past customers, follows up on abandoned enquiries and recovers missed sales opportunities.</span><span class="auto">Automation <i style="--n:5"></i><span class="pk-sr">5 out of 5</span></span></label>
@@ -946,7 +1019,7 @@
             <div><dt>Operations</dt><dd>AI business administration, Website care &amp; conversion, Business intelligence &amp; reporting</dd></div>
           </dl>
         </div>
-          <p class="pk-note">Prices are in Australian dollars, per month. Your written quote confirms the final price, including any GST and advertising spend, before anything starts.</p>
+          <p class="pk-note">Prices in AUD per month. Your written quote confirms GST, any setup fees and terms before anything starts.</p>
         </div>
         <div class="pk-out" id="package">
           <div class="pk-stage" aria-hidden="true"><p class="pk-empty">Add a service to lay the first floor.</p><div class="pk-scene"><div class="pk-ground"></div></div></div>
@@ -954,7 +1027,7 @@
             <h3><span id="pk-name">The Foundation</span><small id="pk-count">5 services</small></h3>
             <p class="pk-total"><span id="pk-total">$1,255</span> <small>AUD per month</small></p>
             <p class="pk-save" id="pk-save">10% bundle discount applied. Separately: $1,395</p>
-            <a href="mailto:hello@jaketepaa.space" class="btn" id="pk-send">Email Jake this package</a>
+            <a href="mailto:jakesaispace@gmail.com" class="btn" id="pk-send">Email Jake this package</a>
             <span class="pk-sr" role="status" id="pk-live"></span>
           </div>
         </div>
@@ -965,12 +1038,21 @@
 
   <!-- TRY IT: caption sampler feeding a 3D phone -->
   <section id="try" class="try" aria-labelledby="try-title">
+    <div class="wrap">
+      <span class="eyebrow">Try it · Two-minute demo</span>
+      <h2>See an enquiry become <em>a job brief.</em></h2>
+      <p class="try-lead" style="margin:18px 0 32px">Press play: an after-hours enquiry is answered, the right questions are asked, a tidy job brief and draft quote outline appear, and you approve before anything is sent. Example businesses are illustrative.</p>
+      <div class="demo-panel">
+        <iframe src="https://muse.ai/s/jakes-space-two-minute-demo-xtxd78n5xpxnsxixn/NjeTxoNlUb-grztqjYQxf2KSEsFgE5ECrAmZniLZkjE" title="Jake&#8217;s Space &amp; Co. two-minute demo" loading="lazy" allowfullscreen></iframe>
+        <p class="demo-note">Nothing you enter in the demo is saved. Prefer a bigger screen? <a href="https://muse.ai/s/jakes-space-two-minute-demo-xtxd78n5xpxnsxixn/NjeTxoNlUb-grztqjYQxf2KSEsFgE5ECrAmZniLZkjE" target="_blank" rel="noopener">Open the demo full-screen</a>.</p>
+      </div>
+    </div>
     <div class="wrap try-grid">
       <div class="phone-stage" aria-hidden="true">
         <div class="phone"><div class="phone-screen"><div class="feed" id="feed"></div></div></div>
       </div>
       <div>
-        <span class="eyebrow">Try it</span>
+        <span class="eyebrow">Try it · Content</span>
         <h2 id="try-title">See a product turn into posts</h2>
         <p class="try-lead">Type a product and pick a tone. Sample captions appear here and drop straight into the feed.</p>
         <form id="cap-form" class="cap-form" novalidate>
@@ -998,23 +1080,13 @@
         <p>My first case studies are on the way. These are the kinds of projects they will cover, each with the brief, the work and the results.</p>
       </div>
       <div class="plates">
-        <!--
-          ===== ADDING A PROJECT =====
-          Copy one <article class="plate"> block.
-          - Photo: replace the <img class="mark"> inside .window with
-            <img src="images/your-project.jpg" alt="What the picture shows" loading="lazy" width="1200" height="750">
-          - Update the title, sentence and tags.
-          - Delete the "Coming soon" tag once it is live.
-          - To link to a case study, wrap the <h3> text in <a href="...">.
-          The first plate is shown wide; put your strongest project first.
-        -->
         <article class="plate">
           <div class="window"><img class="mark" src="images/logo-mark.png" alt="" width="309" height="181" loading="lazy"></div>
           <div class="body">
             <h3>SPACE OS</h3>
             <p>My AI marketing workspace. It learns your brand and products, then writes social posts, ads, emails and video scripts and makes product images, all in your voice. Every claim is checked against what you've approved before anything goes out.</p>
             <div class="tags"><span class="status">Demos available</span><span>AI</span><span>Content</span><span>Automation</span></div>
-            <div class="actions"><a href="mailto:hello@jaketepaa.space?subject=SPACE%20OS%20demo" class="btn">Book a SPACE OS demo</a></div>
+            <div class="actions"><a href="#try" class="btn">Watch the 2-minute demo</a><a href="mailto:jakesaispace@gmail.com?subject=SPACE%20OS%20demo" class="link">Book a SPACE OS demo</a></div>
           </div>
         </article>
         <article class="plate">
@@ -1026,7 +1098,6 @@
           </div>
         </article>
         <article class="plate">
-          <!-- BEFORE / AFTER: swap the sample art for real photos by putting an <img> inside each .ba-layer -->
           <div class="window ba">
             <div class="ba-layer ba-before"><div class="bottle"></div><span class="ba-tag">Before</span></div>
             <div class="ba-layer ba-after"><div class="bottle"></div><span class="shine"></span><span class="ba-tag">After</span></div>
@@ -1071,8 +1142,6 @@
   <!-- ABOUT -->
   <section id="about" class="about" aria-labelledby="about-title">
     <div class="wrap">
-      <!-- PHOTO: replace the <img class="mark"> with
-           <img src="images/jake.jpg" alt="Jake" width="800" height="1000"> -->
       <div class="portrait"><span class="arch" style="--i:1"></span><span class="arch" style="--i:2"></span><span class="arch" style="--i:3"></span><img class="mark" src="images/logo-mark.png" alt="" width="309" height="181" loading="lazy"></div>
       <div>
         <span class="eyebrow">About</span>
@@ -1123,7 +1192,8 @@
             <li><b>02</b><span id="plan-2"></span></li>
             <li><b>03</b><span id="plan-3"></span></li>
           </ol>
-          <a href="mailto:hello@jaketepaa.space" class="btn" id="plan-send">Email this plan to Jake</a>
+          <a href="mailto:jakesaispace@gmail.com" class="btn" id="plan-send">Email this plan to Jake</a>
+          <a href="#packages" class="link" id="plan-packages">See the packages that cover this</a>
           <small>Opens your email with the plan filled in. Nothing is sent until you press send.</small>
         </div>
       </div>
@@ -1140,9 +1210,9 @@
         <p>Tell me what you do and what takes up too much of your time, and we can work out where to start.</p>
         <div class="actions">
           <a href="mailto:jakesaispace@gmail.com" class="btn">Email Jake</a>
-          <!-- TODO: replace with your LinkedIn profile URL -->
-          <a href="https://www.linkedin.com/" class="link" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          <a href="#" class="link" data-linkedin target="_blank" rel="noopener" hidden>Connect on LinkedIn</a>
         </div>
+        <p class="contact-email">Or email me directly at <a href="mailto:jakesaispace@gmail.com">jakesaispace@gmail.com</a>. Based in Sydney, working with businesses across Australia.</p>
       </div>
     </div>
   </section>
@@ -1151,8 +1221,14 @@
 <footer>
   <div class="wrap">
     <span class="wordmark"><b>Jake&#8217;s Space &amp; Co.</b><small>Creating Space for Growth.</small></span>
-    <a href="guide/" class="link">Client guide: how working with me works</a>
-    <span>© <span id="year">2026</span> JS&amp;Co. · Based in Australia</span>
+    <span class="foot-links">
+      <a href="guide/" class="link">Client guide</a>
+      <a href="#try" class="link">2-minute demo</a>
+      <a href="mailto:jakesaispace@gmail.com" class="link">jakesaispace@gmail.com</a>
+      <a href="#" class="link" data-linkedin target="_blank" rel="noopener" hidden>LinkedIn</a>
+      <a href="privacy.html" class="link">Privacy</a>
+    </span>
+    <span>© <span id="year">2026</span> JS&amp;Co. · Sydney, Australia</span>
     <span class="hint">Psst. Type <kbd>space</kbd> anywhere, or tap the logo up top five times.</span>
   </div>
 </footer>
@@ -1163,6 +1239,25 @@
 <script>
 (() => {
   document.getElementById('year').textContent = new Date().getFullYear();
+  /* LinkedIn links appear once LINKEDIN_URL is set in the head config. */
+  if (typeof LINKEDIN_URL === 'string' && LINKEDIN_URL) {
+    document.querySelectorAll('[data-linkedin]').forEach(a => { a.href = LINKEDIN_URL; a.hidden = false; });
+  }
+  /* Mobile menu */
+  const menuBtn = document.getElementById('menu-toggle'), siteNav = document.getElementById('site-nav');
+  if (menuBtn && siteNav) {
+    menuBtn.addEventListener('click', () => {
+      const open = siteNav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? 'Close' : 'Menu';
+    });
+    siteNav.addEventListener('click', e => {
+      if (!e.target.closest('a')) return;
+      siteNav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = 'Menu';
+    });
+  }
   const root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -1672,7 +1767,7 @@
         if (flash && !calm) { const li = ids[i].parentElement; li.classList.remove('flash'); void li.offsetWidth; li.classList.add('flash'); }
       });
       const body = `Hi Jake,\n\nI used the AI planner on your site.\n\nBusiness: ${kind}\nTakes up the most time: ${time}\nAI we use now: ${use}\n\nStarting outline:\n1. ${steps[0]}\n2. ${steps[1]}\n3. ${steps[2]}\n\nA bit about us:\n`;
-      send.href = `mailto:hello@jaketepaa.space?subject=${encodeURIComponent('AI plan: ' + kind)}&body=${encodeURIComponent(body)}`;
+      send.href = `mailto:jakesaispace@gmail.com?subject=${encodeURIComponent('AI plan: ' + kind)}&body=${encodeURIComponent(body)}`;
     };
     planForm.addEventListener('change', () => update(true));
     update(false);
@@ -1753,14 +1848,15 @@
   // Browsers only allow sound after a click, so a remembered "on" waits for the first interaction
   let wantSound = false;
   try { wantSound = localStorage.getItem('jsco-sound') === 'on'; } catch (e) {}
-  soundBtn.setAttribute('aria-pressed', 'false');
-  soundBtn.setAttribute('aria-label', 'Turn sound on');
+  soundBtn.setAttribute('aria-pressed', String(wantSound));
+  soundBtn.setAttribute('aria-label', wantSound ? 'Turn sound off' : 'Turn sound on');
   if (wantSound) addEventListener('pointerdown', function first(e) {
     removeEventListener('pointerdown', first);
     if (!e.target.closest('#sound-toggle')) setSound(true);
   });
   soundBtn.addEventListener('click', () => {
-    setSound(!soundOn);
+    setSound(!(soundOn || wantSound));
+    wantSound = soundOn;
     try { localStorage.setItem('jsco-sound', soundOn ? 'on' : 'off'); } catch (e) {}
   });
   const hoverable = 'a, button, .chip, .svc, .tile, .card, .plate, .portrait, .ba';
@@ -1924,7 +2020,7 @@
       const lines = on.map(b => `- ${nameOf(b)}: ${range(+b.dataset.lo, +b.dataset.hi)}/mo`).join('\n');
       const body = n ? `Hi Jake,\n\nI built a package on your site.\n\n${match || whole ? name + '\n' : ''}${lines}\n\n${deal ? `Separately: ${apart}\n${deal}\n` : ''}Total: ${total} AUD per month\n\nA bit about us:\n` : 'Hi Jake,\n\nI’d like to talk about a package.\n\nA bit about us:\n';
       $('pk-send').textContent = n ? whole ? 'Ask for a tailored quote' : 'Email Jake this package' : 'Ask Jake about packages';
-      $('pk-send').href = `mailto:hello@jaketepaa.space?subject=${encodeURIComponent('Package: ' + (match || whole ? name : n ? count : 'enquiry'))}&body=${encodeURIComponent(body)}`;
+      $('pk-send').href = `mailto:jakesaispace@gmail.com?subject=${encodeURIComponent('Package: ' + (match || whole ? name : n ? count : 'enquiry'))}&body=${encodeURIComponent(body)}`;
     };
     const choose = want => {
       boxes.forEach(b => { b.checked = want(b.value); });
