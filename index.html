@@ -828,12 +828,20 @@
   }
 
   /* ---------- Demo embed, mobile menu, contact details ---------- */
-  .demo-panel { border: 1px solid var(--line-dark); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: clamp(48px, 7vw, 80px); background: var(--black); }
-  .demo-panel iframe { display: block; width: 100%; height: min(820px, 92svh); border: 0; }
-  .demo-note { padding: 14px 20px; border-top: 1px solid var(--line-dark); font-size: .85rem; color: var(--grey); }
+  .demo-panel { border: 1px solid var(--line-dark); border-radius: var(--radius-lg); margin-bottom: clamp(48px, 7vw, 80px); background: var(--raise); padding: clamp(36px, 6vw, 72px) clamp(24px, 6vw, 72px); }
+  .demo-panel h3 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.08; max-width: 22ch; }
+  .demo-panel h3 em { font-style: normal; color: var(--grey); }
+  .demo-steps { display: flex; flex-wrap: wrap; gap: 10px 36px; margin: 30px 0 34px; padding: 22px 0; border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); list-style: none; }
+  .demo-steps li { font-size: .72rem; font-weight: 500; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); }
+  .demo-steps b { color: var(--ivory); font-weight: 500; margin-right: 10px; }
+  .demo-note { margin-top: 18px; font-size: .85rem; color: var(--grey); }
   .menu-toggle { display: none; }
-  .contact-email { margin-top: 22px; color: var(--grey); }
-  .contact-email a { color: var(--ivory); font-weight: 500; }
+  .brand { min-width: 0; }
+  .brand .word { min-width: 0; }
+  .top .tools { flex: none; margin-left: auto; }
+  .contact-email { position: relative; margin-top: 22px; }
+  .contact-email a { color: var(--black); font-weight: 500; text-decoration: underline; text-decoration-color: var(--grey); }
+  .contact-email a:hover { text-decoration-color: currentColor; }
   footer .foot-links { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; }
   @media (max-width: 900px) {
     .menu-toggle {
@@ -851,8 +859,19 @@
     .top nav.open li:first-child a { border-top: 0; }
     .tile { order: 0; }
   }
-  @media (max-width: 480px) {
-    .top .btn { display: inline-flex; min-height: 42px; padding: 0 14px; }
+  @media (max-width: 900px) {
+    .top { gap: 16px; }
+    .brand b { font-size: 1rem; }
+  }
+  @media (max-width: 560px) {
+    /* Brand + Menu + Email cannot share one line at phone width: the hero
+       and contact Email CTAs remain, so the header keeps brand + menu. */
+    .top { gap: 12px; }
+    .top .btn { display: none; }
+    .brand { gap: 10px; }
+    .brand img { height: 22px; }
+    .brand .rule, .brand small { display: none; }
+    .menu-toggle { padding: 0 14px; }
     .tools .toggle { display: none; }
   }
 </style>
@@ -1043,8 +1062,15 @@
       <h2>See an enquiry become <em>a job brief.</em></h2>
       <p class="try-lead" style="margin:18px 0 32px">Press play: an after-hours enquiry is answered, the right questions are asked, a tidy job brief and draft quote outline appear, and you approve before anything is sent. Example businesses are illustrative.</p>
       <div class="demo-panel">
-        <iframe src="https://muse.ai/s/jakes-space-two-minute-demo-xtxd78n5xpxnsxixn/NjeTxoNlUb-grztqjYQxf2KSEsFgE5ECrAmZniLZkjE" title="Jake&#8217;s Space &amp; Co. two-minute demo" loading="lazy" allowfullscreen></iframe>
-        <p class="demo-note">Nothing you enter in the demo is saved. Prefer a bigger screen? <a href="https://muse.ai/s/jakes-space-two-minute-demo-xtxd78n5xpxnsxixn/NjeTxoNlUb-grztqjYQxf2KSEsFgE5ECrAmZniLZkjE" target="_blank" rel="noopener">Open the demo full-screen</a>.</p>
+        <span class="eyebrow">Two-minute demo</span>
+        <h3>Watch an enquiry become <em>a job brief.</em></h3>
+        <ol class="demo-steps">
+          <li><b>01</b>Enquiry</li>
+          <li><b>02</b>Job brief</li>
+          <li><b>03</b>Your approval</li>
+        </ol>
+        <a href="https://muse.ai/s/jakes-space-two-minute-demo-xtxd78n5xpxnsxixn/NjeTxoNlUb-grztqjYQxf2KSEsFgE5ECrAmZniLZkjE" class="btn" target="_blank" rel="noopener">Watch the 2-minute demo</a>
+        <p class="demo-note">Opens full-screen in a new tab. Nothing you enter in the demo is saved.</p>
       </div>
     </div>
     <div class="wrap try-grid">
